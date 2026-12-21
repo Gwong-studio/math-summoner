@@ -1,8 +1,8 @@
 数学召唤师非商业使用许可 1.0
 Math Summoner Noncommercial License 1.0
 
-项目 / Project: https://github.com/3zcvdg4/math-summoner
-署名 / Attribution: 数学召唤师 (Math Summoner) — 3zcvdg4
+项目 / Project: https://github.com/Gwong-studio/math-summoner
+署名 / Attribution: 数学召唤师 (Math Summoner) — GWONG
 
 本许可仅适用于本项目中权利人有权按本许可授权的原创代码、文档、题库、美术、音频及对应安装包中的相关内容。第三方组件及素材按各自的许可使用。Node.js 和二维码组件的许可分别见 node-license.txt、web/LICENSE-QR.txt。未提供的版本和服务不在授权范围内。
 

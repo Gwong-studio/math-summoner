@@ -6,8 +6,8 @@ Practice mental math in 120 solo stages or play a two-player duel on one screen.
 
 ## Install
 
-- **Windows (64-bit)** — [Download the ZIP](https://github.com/3zcvdg4/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip), extract it and double-click **启动游戏.cmd**. Keep the console window open. Press F11 for full screen.
-- **Android TV** — [Download the APK](https://github.com/3zcvdg4/math-summoner/releases/download/v1.0.3-bilingual/Math-TV-1.0.3-bilingual.apk) and copy it to a USB drive. Open the file in your TV's file manager, install it and launch **数学召唤师·闯关**. Requires Android 6 or later, an up-to-date WebView and permission to install APKs.
+- **Windows (64-bit)** — [Download the ZIP](https://github.com/Gwong-studio/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip), extract it and double-click **启动游戏.cmd**. Keep the console window open. Press F11 for full screen.
+- **Android TV** — [Download the APK](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.3-bilingual/Math-TV-1.0.3-bilingual.apk) and copy it to a USB drive. Open the file in your TV's file manager, install it and launch **数学召唤师·闯关**. Requires Android 6 or later, an up-to-date WebView and permission to install APKs.
 
 ## Play
 
