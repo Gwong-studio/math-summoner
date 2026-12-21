@@ -15,7 +15,7 @@ function sprite(p,l,cls=''){
 }
 const opt=(list,sel)=>list.map((s,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+s+'</option>').join('')
 const hp=v=>Math.ceil(v),clock=t=>[Math.floor(t/60000),Math.floor(t/1000)%60].map(z=>String(z).padStart(2,'0')).join(':')
-function timeout(t){return S.rules.round?clock(Math.max(0,S.rules.round*1000-t)):S.battle>=45000?'狂暴':'对决'}
+function timeout(t){return S.rules.round?clock(Math.max(0,S.rules.round*1000-t)):tr(S.battle>=45000?'狂暴':'对决')}
 const difficulty=['混合','基础','进阶']
 const courseTitle=p=>grades[p.g]+' · '+bankNames(p.g)[p.bank]+' · '+difficulty[p.style]
 const familyText=r=>r.parent?'亲子模式 · '+color[r.parent-1]+'方能量 '+r.rate+'%':'标准模式 · 双方能量 100%'
@@ -50,7 +50,7 @@ function summary(){
  const title=S.winner<0?'势均力敌':S.solo?(S.winner===0?'挑战成功！':'再试一次'):color[S.winner]+'方获胜！'
  const cards=S.p.slice(0,S.solo?1:2).map((p,i)=>{
   const wrong=p.wrong.slice().sort((a,b)=>Number(a.fixed)-Number(b.fixed)||b.misses-a.misses)
-  const rows=wrong.slice(page*3,page*3+3).map(w=>'<div class="miss"><b>'+questionHTML(w.text)+'　<span>答案 '+w.v+'</span></b><small>'+(w.fixed?'✓ 已改对':w.chosen==='跳过'?'未作答':'上次选了 '+w.chosen)+'　·　'+safeText(w.h)+'</small></div>').join('')
+  const rows=wrong.slice(page*3,page*3+3).map(w=>'<div class="miss"><b>'+questionHTML(w.text,p.bank>4)+'　<span>答案 '+w.v+'</span></b><small>'+(w.fixed?'✓ 已改对':w.chosen==='跳过'?'未作答':'上次选了 '+w.chosen)+'　·　'+hintHTML(w.h,p.bank>4)+'</small></div>').join('')
   return '<article class="s'+i+'"><header>'+poseSprite(S.winner===i?'joy':'guard',p.pet*3+level(p))+'<div>'+color[i]+'方　答对 '+p.right+' / '+p.count+' 题<small>错题 '+wrong.length+' 道　已改对 '+wrong.filter(w=>w.fixed).length+' 道</small></div></header>'+(rows||'<h3>'+(wrong.length?'本页没有更多错题':p.count?'全对！':'本局未作答')+'</h3>')+'</article>'
  }).join('')
  return '<div class="recap"><h1>'+title+'　·　'+(rewardText(S)||'本局回顾')+'</h1><div>'+cards+'</div><footer>'+pager(page,pages())+playNext(S,false)+' <button onclick="home()">返回大厅</button></footer></div>'
@@ -87,7 +87,7 @@ function pad(s){
  html='<section><h2>主屏正在显示二维码</h2><p>请用另一部手机扫描主屏上的对应颜色。连接后点下方按钮返回。</p></section>'+pairButton(false)
  }else if(lobby){
  const course=me===0?'<label>共同年级</label><select id="g" onchange="document.getElementById(&quot;bank&quot;).value=0;config(false,this.id)">'+opt(grades,p.g)+'</select><label>口算题库</label><select id="bank" onchange="config(false,this.id)">'+opt(bankNames(p.g),p.bank)+'</select><label>难度</label><select id="style" onchange="config(false,this.id)">'+opt(['混合训练','基础练习','进阶练习'],p.style)+'</select>':'<div class="readOnlyCourse">双方同步抢答<br>'+courseTitle(p)+'<small>由蓝方选择题库</small></div>'
- header='<div class="padPet"><div><b>'+color[me]+'方战宠</b><button onclick="openRoster()">图鉴'+(me?'':' · 存档')+' ›</button></div>'+petStrip(me,p.pet)+'</div>'
+ header='<div class="padPet"><div><b>'+color[me]+'方战宠</b>'+languageMenu()+'<button onclick="openRoster()">图鉴'+(me?'':' · 存档')+' ›</button></div>'+petStrip(me,p.pet)+'</div>'
  html='<section>'+course+'</section><button class="go" onclick="config('+!p.ready+')">'+(p.ready?'已准备 · 取消':'准备出战')+'</button>'
  const modeText=s.solo?'单人训练 · '+missions[s.stage]:familyText(s.rules)
  if(me===0&&!p.ready){
@@ -220,8 +220,8 @@ function drawHeader(a,b,lobby){
  if(lobby)return
  S.p.forEach((p,i)=>{
   const hud=top.children[i*2],meter=hud.children[1],info=hud.lastElementChild
-  const health=hp(p.hp)+' / 48'+(p.feather||p.barrier?'  盾 '+roundNum(p.feather+p.barrier):'')
-  const status=(p.form<0?'神秘蛋':nameOf(p))+'　'+(multiplier(i)<1?S.rules.rate+'% · ':'')+statusLine(p,i)
+  const health=tr(hp(p.hp)+' / 48'+(p.feather||p.barrier?'  盾 '+roundNum(p.feather+p.barrier):''))
+  const status=tr((p.form<0?'神秘蛋':nameOf(p))+'　'+(multiplier(i)<1?S.rules.rate+'% · ':'')+statusLine(p,i))
   if(meter.dataset.hp!==String(p.hp)){
    meter.dataset.hp=p.hp
    meter.firstElementChild.style.width=p.hp/LIFE*100+'%'
@@ -268,12 +268,12 @@ function press(i,k){
 function board(p,i,common){
  const q=p.q,show=p.waiting&&(!S.sync||S.p[1-i].waiting)
  const label=q.retry?'错题重做':common?'同步抢答':S.solo?'单人训练':color[i]+'方'
- const size=q.text.includes('□')&&q.text.length<=11?'fill':q.text.length>17?'long':q.text.length>(common||S.solo?10:8)?'medium':''
+ const size=q.text.includes('□')&&tr(q.text).length<=11?'fill':tr(q.text).length>17?'long':tr(q.text).length>(common||S.solo?10:8)?'medium':''
  const choices=q.choices.map((v,k)=>{
   const state=show&&q.v===v?'good':show&&!common&&p.last&&p.last.k===k&&!p.last.ok?'bad':''
   return '<button class="key'+k+' '+state+(String(v).length>6?' digits':'')+'" '+(!local[i]||p.waiting?'disabled':'')+' onclick="press('+i+','+k+')"><span>'+abc[k]+'</span>'+v+(local[i]?'<small>'+keys[i][k]+'</small>':'')+'</button>'
  }).join('')
- return '<div class="board s'+i+' '+(common?'both':'')+'"><div class="formula '+size+'"><small>'+label+'</small><b>'+questionHTML(q.text)+'</b><em id="qtime'+i+'"></em></div><div class="options">'+choices+'</div></div>'
+ return '<div class="board s'+i+' '+(common?'both':'')+'"><div class="formula '+size+'"><small>'+label+'</small><b>'+questionHTML(q.text,p.bank>4)+'</b><em id="qtime'+i+'"></em></div><div class="options">'+choices+'</div></div>'
 }
 function answerStatus(){
  const rows=S.p.slice(0,S.solo?1:2).map((p,i)=>{
@@ -344,11 +344,11 @@ function updateInfo(){
  let r=S.rules
  S.p.forEach((p,i)=>{
   let el=$('qtime'+i)
-  if(el){const txt=r.seconds&&r.indicator&&(!p.waiting||S.sync&&!S.p[1-i].waiting)?Math.max(0,Math.ceil(r.seconds-(S.time-p.q.start)/1000))+' 秒':'';if(el.textContent!==txt)el.textContent=txt}
+  if(el){const txt=r.seconds&&r.indicator&&(!p.waiting||S.sync&&!S.p[1-i].waiting)?Math.max(0,Math.ceil(r.seconds-(S.time-p.q.start)/1000))+tr(' 秒'):'';if(el.textContent!==txt)el.textContent=txt}
  })
 }
 function lobbyBrand(){
- return '<button class="tag guideLink" onclick="openRoster()">战宠图鉴 · 存档</button><img class="summonMark" src="summoner.png" alt="数学召唤师">'+
+ return '<button class="tag guideLink" onclick="openRoster()">战宠图鉴 · 存档</button>'+languageMenu()+(language==='en'?'<div class="enTitle">Math Summoner</div>':'<img class="summonMark" src="summoner.png" alt="数学召唤师">')+
  '<nav class="lobbyTools"><button class="tag" onclick="openLibrary()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>口算题库</button><button class="tag" onclick="openRules()"><span aria-hidden="true">⚙</span>对局设置</button></nav>'
 }
 function draw(){

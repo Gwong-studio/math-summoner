@@ -1,0 +1,15 @@
+数学召唤师非商业使用许可 1.0
+Math Summoner Noncommercial License 1.0
+
+项目 / Project: https://github.com/3zcvdg4/math-summoner
+署名 / Attribution: 数学召唤师 (Math Summoner) — 3zcvdg4
+
+本许可仅适用于本项目中权利人有权按本许可授权的原创代码、文档、题库、美术、音频及对应安装包中的相关内容。第三方组件及素材按各自的许可使用。Node.js 和二维码组件的许可分别见 node-license.txt、web/LICENSE-QR.txt。未提供的版本和服务不在授权范围内。
+
+1. 你可以免费游玩、学习、研究、复制、修改本项目，并可在非商业条件下免费分享原版和修改版。允许家庭使用、公益教学和免费的课堂练习。
+2. 未另获权利人书面许可，不得利用上述授权内容获取商业利益，包括出售游戏、代售安装包、收费下载、付费解锁、在游戏中投放广告变现，或将游戏作为收费课程、付费会员、商业产品的卖点或组成部分。改名、换皮、重新打包或免费引流不免除这些限制。
+3. 分享时请保留原署名、项目链接、本许可和适用的第三方声明。分享安装包时可在下载页或随附文件中提供这些信息。修改版须标明修改内容，不得冒充官方版本或暗示原作者背书。原项目内容仍受本许可约束。
+4. 本许可不限制法律允许的使用，也不授予商标权。在法律允许的范围内，本项目按现状提供，不作担保。
+
+English summary (the Chinese terms above govern)
+You may play, study, copy, modify and share the game free of charge for noncommercial purposes. Keep attribution, the project link, this license and third-party notices. Identify modifications and do not imply endorsement. Commercial exploitation, including paid downloads, in-game ads and paid course bundles, requires separate written permission. This applies only to material the rights holders can license. Third-party terms remain in effect. Provided as is, subject to applicable law.

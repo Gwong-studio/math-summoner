@@ -99,7 +99,7 @@ function drawPic(pic,j,x,y,w,dir,angle=0,fade=1,groundY){
 }
 function label(t,x,y,size,c='#fff',line='#0c203d'){
  ctx.font='900 '+size+'px "Microsoft YaHei",sans-serif';ctx.lineJoin='round';ctx.lineWidth=size*.22;ctx.strokeStyle=line;ctx.fillStyle=c;ctx.textAlign='center'
- ctx.strokeText(t,x,y);ctx.fillText(t,x,y)
+ if(language==="en"){t=tr(t);ctx.strokeText(t,x,y,220);ctx.fillText(t,x,y,220)}else{ctx.strokeText(t,x,y);ctx.fillText(t,x,y)}
 }
 function disk(x,y,r,c,ry=r){
  ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,r,ry,0,0,tau);ctx.fill()
@@ -778,10 +778,10 @@ function actionPlaque(p,i){
  ctx.beginPath();ctx.moveTo(-size/2+12,-22);ctx.lineTo(size/2-12,-22);ctx.lineTo(size/2,0);ctx.lineTo(size/2-12,22);ctx.lineTo(-size/2+12,22);ctx.lineTo(-size/2,0);ctx.closePath()
  ctx.fillStyle=g;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=i?'#ffaf65':'#78deff';ctx.stroke()
  ctx.font='900 24px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillStyle='white'
- ctx.fillText(skill,78-size/2,9,116)
+ ctx.fillText(tr(skill),78-size/2,9,116)
  ctx.fillStyle='#ffdc86';ctx.fillText('➜',155-size/2,8)
  ctx.fillStyle=duel&&!both?'#95f6ff':'#ffda77'
- ctx.fillText(target,both?72:81,9)
+ ctx.fillText(tr(target),both?72:81,9,both?133:104)
  ctx.restore()
 }
 function shieldBadge(d,bx,by,amount){

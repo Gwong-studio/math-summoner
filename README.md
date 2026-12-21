@@ -1,5 +1,7 @@
 # 数学召唤师｜单人闯关与亲子口算对战
 
+[English guide](README.en.md) · [非商业使用许可](LICENSE.txt)
+
 《数学召唤师》是一款面向小学一年级至初一学生的口算游戏。孩子可以独自闯关、收集战宠，也可以和家人看同一块屏幕，用手机或键盘抢答。
 
 答对第一题，战宠就会破壳出战。继续答题可以让战宠进化、释放大招，攻破对方城堡。游戏会把答错的题穿插到后面的练习中，让孩子在同一局里再试一次。
@@ -10,10 +12,10 @@
 
 选择一台设备作为游戏主屏即可。电视版可以独立运行，手机扫码后直接用浏览器操作，无需安装应用或注册账号。
 
-| 设备 | 下载 1.0.3 版 | 运行要求 |
+| 设备 | 下载 1.0.3 双语版 | 运行要求 |
 | --- | --- | --- |
-| Windows 电脑 | [下载电脑版 ZIP](https://github.com/3zcvdg4/math-summoner/archive/refs/tags/v1.0.3.zip) | 64 位 Windows，解压后运行 |
-| Android 电视或电视盒子 | [下载电视版 APK](https://github.com/3zcvdg4/math-summoner/releases/download/v1.0.3/Math-TV-1.0.3.apk) | Android 6.0 及以上，支持安装 APK，需较新的 Android System WebView |
+| Windows 电脑 | [下载电脑版 ZIP](https://github.com/3zcvdg4/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip) | 64 位 Windows，解压后运行 |
+| Android 电视或电视盒子 | [下载电视版 APK](https://github.com/3zcvdg4/math-summoner/releases/download/v1.0.3-bilingual/Math-TV-1.0.3-bilingual.apk) | Android 6.0 及以上，支持安装 APK，需较新的 Android System WebView |
 
 ![双人对战画面。月弓灵兔与火山炮熊在桥上交锋，两位玩家分别在屏幕下方答题](docs/高清战斗.png)
 
@@ -30,7 +32,7 @@
 
 ### 方法一：使用 U 盘安装（推荐）
 
-1. 在电脑上下载 **Math-TV-1.0.3.apk**，将文件原样复制到 U 盘，无需解压。
+1. 在电脑上下载 **Math-TV-1.0.3-bilingual.apk**，将文件原样复制到 U 盘，无需解压。
 2. 将 U 盘插入电视或电视盒子，打开设备自带的文件管理器，进入 U 盘并选择 APK 文件。
 3. 按屏幕提示安装。如果系统询问安装权限，确认文件来自上方下载链接后，仅为当前文件管理器临时授权，安装完成后关闭该权限。
 4. 在应用列表打开 **数学召唤师·闯关**。大厅出现二维码后，用手机扫码加入。以后直接从应用列表启动，无需插入 U 盘。
@@ -51,7 +53,7 @@ ADB 是 Android 的调试工具。**电视能安装 APK，并不代表它支持�
 **准备工具**
 
 1. 将电脑和电视连接到同一个可信的家庭 Wi-Fi。下载并解压 [Google 官方 SDK Platform-Tools（Windows）](https://developer.android.com/tools/releases/platform-tools)。
-2. 将下载好的 `Math-TV-1.0.3.apk` 放到与 `adb.exe` 相同的文件夹。在该文件夹的地址栏输入 `powershell` 并回车。
+2. 将下载好的 `Math-TV-1.0.3-bilingual.apk` 放到与 `adb.exe` 相同的文件夹。在该文件夹的地址栏输入 `powershell` 并回车。
 3. 根据电视上的选项选择 A 或 B。下面的地址和端口均为示例，请换成自己电视上显示的值。
 
 **A．使用配对码**
@@ -85,7 +87,7 @@ ADB 是 Android 的调试工具。**电视能安装 APK，并不代表它支持�
 确认列表中只有目标电视，且状态为 `device`。若显示 `unauthorized`，先在电视上确认授权。若有多台设备，先断开其他设备。
 
 ```powershell
-.\adb.exe install -r .\Math-TV-1.0.3.apk
+.\adb.exe install -r .\Math-TV-1.0.3-bilingual.apk
 ```
 
 看到 `Success` 后，在电视应用列表打开「数学召唤师·闯关」。安装结束后执行下方命令断开连接，并在电视上关闭调试开关。
@@ -103,6 +105,10 @@ ADB 是 Android 的调试工具。**电视能安装 APK，并不代表它支持�
 ### 电视无法安装 APK 时
 
 如果电视不支持安装 APK，可用 HDMI 线将电脑连接到电视，在电脑上启动游戏，再把电视输入源切换到对应的 HDMI 接口。此时进度保存在电脑上。
+
+## 界面与题目语言
+
+首次启动时，游戏跟随各设备的浏览器或系统语言。中文环境显示简体中文，其他语言环境显示英文。在大厅选择「中文」「English」或「自动」即可切换。主屏和手机可分别设置，切换语言不会重置通关进度。自建题目保留原文。
 
 ## 手机扫码与键盘操作
 
@@ -144,5 +150,9 @@ ADB 是 Android 的调试工具。**电视能安装 APK，并不代表它支持�
 **电脑重新启动后看不到以前的进度**
 
 请使用上次的浏览器和用户配置，并确认游戏地址中的端口号与上次一致。若有进度码，可通过「存档与恢复」找回关卡和战宠。
+
+## 使用许可
+
+欢迎免费游玩、学习、修改和非商业分享。分享时请保留作者署名、项目链接和许可声明，修改版请标明改动。未经书面许可，不得销售、收费下载、植入广告变现或打包进收费课程。完整条款见[非商业使用许可](LICENSE.txt)，第三方组件遵循各自许可。
 
 [详细游玩说明](游玩说明.txt) · [战斗数值手册](战斗数值手册.html) · [Node.js 许可](node-license.txt) · [二维码组件许可](web/LICENSE-QR.txt)

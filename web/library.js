@@ -42,8 +42,11 @@ function fromBook(p,d){
  q.choices=options(q)
  return q
 }
-function questionHTML(t){
- return safeText(t).replaceAll('□','<span class="mathBlank" role="img" aria-label="填空">?</span>')
+function hintHTML(text,custom){
+ return custom?'<span translate="no">'+safeText(text)+'</span>':safeText(tr(text))
+}
+function questionHTML(t,custom=false){
+ return hintHTML(t,custom).replaceAll('□','<span class="mathBlank" role="img" aria-label="填空">?</span>')
 }
 function safeText(t){return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function cleanBook(raw){
@@ -53,7 +56,7 @@ function cleanBook(raw){
  const unique=new Set()
  const items=raw.questions.map((r,i)=>{
   let text=String(r.text||'').trim(),answer=String(r.answer??'').trim(),hint=String(r.hint||'').trim()
-  let diff=['基础','进阶'].indexOf(r.difficulty||'基础')+1
+  let diff=['基础','进阶'].indexOf(r.difficulty||'基础')+1 || ['easy','hard'].indexOf(String(r.difficulty).toLowerCase())+1
   if(!text||text.length>26||hint.length>38||!diff||!/^[-+]?\d{1,5}(\.\d{1,2})?$/.test(answer))throw Error('第 '+(i+1)+' 题格式有误，请检查题目、答案、提示和难度')
   if(unique.has(text))throw Error('第 '+(i+1)+' 题与前面重复')
   unique.add(text)
@@ -209,9 +212,9 @@ function showLibrary(){
  if(!root){root=document.createElement('div');root.id='library';document.body.append(root)}
  const tv=!!window.Soundtrack,custom=b>4
  const names=bankNames(g),all=rowsFor(g,b)
- const filtered=all.filter(r=>(!style||r[3]===style)&&r[0].includes(term))
+ const filtered=all.filter(r=>(!style||r[3]===style)&&(r[0].includes(term)||tr(r[0]).toLowerCase().includes(term.toLowerCase())))
  const total=Math.max(1,Math.ceil(filtered.length/5)),page=library.page=Math.min(library.page,total-1)
- const list=filtered.slice(page*5,page*5+5).map((r,i)=>'<li><em>'+String(page*5+i+1).padStart(2,'0')+'</em><div><b>'+questionHTML(r[0])+'</b><small>'+safeText(r[2]||'自主练习')+'</small></div><strong>'+r[1]+'</strong></li>').join('')
+ const list=filtered.slice(page*5,page*5+5).map((r,i)=>'<li><em>'+String(page*5+i+1).padStart(2,'0')+'</em><div><b>'+questionHTML(r[0],custom)+'</b><small>'+hintHTML(r[2]||'自主练习',custom)+'</small></div><strong>'+r[1]+'</strong></li>').join('')
  const ui=(id,text,off=false)=>'<button id="'+id+'" '+(off?'disabled':'')+'>'+text+'</button>'
  const controls=tv?'<small>用蓝方手机新建、导入或导出题库</small>':ui('createBook','新建')+ui('importBook','导入')+ui('exportBook','导出本库')+ui('backupBooks','导出全部自建',!own.length)+(custom?ui('removeBook','删除'):'')
  root.innerHTML='<section><header><h2>口算题库</h2><span>内置 28 份　自建 '+own.length+' 份</span>'+ui('exitBook','返回大厅')+'</header>'+
@@ -232,7 +235,7 @@ function showLibrary(){
  click('importBook',()=>$('bookFile').click())
  $('bookFile').onchange=e=>{importBooks(e.target.files[0]);e.target.value=''}
  click('exportBook',()=>exportBooks(false));click('backupBooks',()=>exportBooks(true))
- click('removeBook',()=>{let name=gradeBooks(g)[b-5].name;if(confirm('删除自建题库「'+name+'」？'))submitBook('remove',{name,g})})
+ click('removeBook',()=>{let name=gradeBooks(g)[b-5].name;if(confirm(tr('删除自建题库')+' “'+name+'”?'))submitBook('remove',{name,g})})
  click('createBook',()=>{
   const form=document.createElement('div');form.className='builder'
   form.innerHTML='<h3>新建 · '+grades[g]+'</h3><input id="bookTitle" maxlength="16" placeholder="题库名称"><p>每行一道，用竖线分隔。题目最多 26 字，答案为数字，提示和难度可省略。</p><textarea id="bookLines" rows="6" placeholder="7 × 8 | 56 | 想乘法口诀 | 基础&#10;48 ÷ 6 | 8 | 用乘法验算 | 进阶"></textarea><p id="problem"></p>'+ui('abortBook','取消')+ui('storeBook','保存题库')
