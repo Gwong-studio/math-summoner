@@ -14,8 +14,8 @@
 
 | 设备 | 下载 1.0.3 双语版 | 运行要求 |
 | --- | --- | --- |
-| Windows 电脑 | [下载电脑版 ZIP](https://github.com/3zcvdg4/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip) | 64 位 Windows，解压后运行 |
-| Android 电视或电视盒子 | [下载电视版 APK](https://github.com/3zcvdg4/math-summoner/releases/download/v1.0.3-bilingual/Math-TV-1.0.3-bilingual.apk) | Android 6.0 及以上，支持安装 APK，需较新的 Android System WebView |
+| Windows 电脑 | [下载电脑版 ZIP](https://github.com/Gwong-studio/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip) | 64 位 Windows，解压后运行 |
+| Android 电视或电视盒子 | [下载电视版 APK](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.3-bilingual/Math-TV-1.0.3-bilingual.apk) | Android 6.0 及以上，支持安装 APK，需较新的 Android System WebView |
 
 ![双人对战画面。月弓灵兔与火山炮熊在桥上交锋，两位玩家分别在屏幕下方答题](docs/高清战斗.png)
 
