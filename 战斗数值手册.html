@@ -1,0 +1,76 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学召唤师 · 战斗数值手册 0.6.1</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f8;color:#19304c;font:16px/1.65 "Microsoft Yahei",sans-serif;margin:0}main{max-width:1020px;margin:auto;padding:20px}header,section{border-radius:18px;margin:16px 0;padding:24px 30px;background:white;box-shadow:0 4px 16px #0d315710}header{background:linear-gradient(125deg,#102044,#154d86);color:white}header b{color:#ffda83;letter-spacing:2px}h1,h2,h3,p{margin:.45em 0}h1{line-height:1.3}h2{font-size:21px;color:#174b8a}h3{font-size:17px}small{color:#52687f}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:12px 0}td,th{padding:9px;text-align:center;border-bottom:1px solid #d7e3f1}th{background:#e1edff;color:#173f76}td:first-child{font-weight:bold;color:#164f83}tr:nth-child(odd) td{background:#f4f8fd}strong{color:#06665b}article{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-weight:bold;display:block}select,input{color:#143857;width:100%;font:inherit;border:1px solid #9ab5d5;border-radius:9px;background:#fff;padding:.3em .45em;margin-top:3px}aside{margin:16px 0 0;padding:16px;background:#e4f6ed;border-radius:12px;border-left:4px solid #199972}#res b{font-size:1.2em;color:#075c4b}li{margin:.4em 0}.wrap{overflow:auto}summary{cursor:pointer;color:#10538f;font-weight:bold}a{color:#ffe2a3;margin-right:1em}code{font-family:inherit;background:#ecf4fd;padding:.15em .35em}button{font:inherit;float:right;border-radius:9px;border:0;padding:5px 12px;color:#15324f;background:#ffe199;cursor:pointer}
+@media(max-width:640px){main{padding:6px}header,section{padding:14px}h1{font-size:23px}article{gap:9px}body{font-size:14px}td,th{padding:6px}table{min-width:330px}}
+@media print{body{background:white;font-size:10pt}main{padding:0}section,header{padding:8px;box-shadow:none;margin:6px 0}header,header b{color:black}table,aside,article,tr{break-inside:avoid}button,nav{display:none}td,th{padding:4px}.wrap{overflow:visible}}
+</style><main>
+<header><button onclick="print()">打印</button><b>数学召唤师　/　0.6.1</b><h1>战宠攻城 · 伤害与成长</h1><p>三种战宠使用同一套数值。攻击动作和技能名称不同，随从只参与演出。下文以正式对战为准。</p><nav><a href="#calc">伤害试算</a><a href="#vs">九种对位</a><a href="#wall">城堡</a><a href="#energy">能量</a><a href="#test">模拟结果</a></nav></header>
+<section id="calc"><h2>01　试算一次出击</h2><p>选择双方等级，看看这次答题能造成多少伤害。假设战宠满血、城堡无盾、此前没有蓄力，攻击命中，未进入狂暴。</p>
+<article>
+<label>我方等级<select id="a"><option>1 级</option><option>2 级</option><option>3 级</option></select></label>
+<label>对方等级<select id="b"><option>1 级</option><option>2 级</option><option selected>3 级</option></select></label>
+<label>同步抢答结果<select id="outcome"><option>我方答对，无额外奖励</option><option>双方答对，我方快超过 0.2 秒</option><option>我方答错、跳过或超时</option></select></label>
+<label>题目基准 T<select id="tier"><option value="3">一二年级 · 基础 3 点</option><option value="4">一二年级 · 进阶 4 点</option><option value="5">三年级至初一 · 基础 5 点</option><option value="8">三年级至初一 · 进阶 8 点</option></select></label>
+<label>亲子模式<select id="family"><option value="100">我方 100%</option><option value="95">我方 95%</option><option value="90">我方 90%</option><option value="80">我方 80%</option><option value="70">我方 70%</option><option value="60">我方 60%</option><option value="50">我方 50%</option><option value="40">我方 40%</option><option value="30">我方 30%</option><option value="20">我方 20%</option><option value="10">我方 10%</option></select></label>
+<label>连续答对题数<input id="combo" type="number" min="1" value="1"></label></article>
+<aside id="res"></aside><small>大招一行展示满怒释放时的独立效果。它不会同时消耗本次攻击蓄力。第一次答对也能积累蓄力。破壳自动出击，战宠接敌后才挥击。</small></section>
+<section id="vs"><h2>02　战宠面板与对位</h2>
+<div class="wrap"><table><tr><th>等级</th><th>满血</th><th>攻击</th><th>防御</th><th>每击蓄力上限</th><th>大招基础伤害</th></tr>
+<tr><td>1 级</td><td>20</td><td>5</td><td>0</td><td>6</td><td>14</td></tr>
+<tr><td>2 级</td><td>25</td><td>6</td><td>1</td><td>8</td><td>18</td></tr>
+<tr><td>3 级</td><td>30</td><td>7</td><td>2</td><td>10</td><td>22</td></tr></table></div>
+<p>日冕九尾、火山炮熊、星河灵猫、月弓灵兔、曜日花皇、千灯灵君、流光孔雀、风暴云神、森林蜗堡、天罡剑灵和星海巨鲸使用远程普攻和强化攻击。对战宠时依兵种可提前全程的 12% 至 18% 出手，两种攻击对宠基础伤害按 95% 计算。直接攻城仍需进入城防范围，攻城伤害和大招沿用原规则。下表为未修正的基础数值。</p><p>普攻或强化攻击 = max（1，攻击 + 本击消耗蓄力 − 目标防御）。大招 = max（1，大招基础伤害 − 目标防御）。实扣不超过目标现有生命。</p>
+<h3>每格依次为普攻 / 满蓄力一击 / 大招</h3><div class="wrap"><table>
+<tr><th>攻方 ↓</th><th>守方 1 级</th><th>守方 2 级</th><th>守方 3 级</th></tr>
+<tr><td>1 级</td><td>5 / 11 / 14</td><td>4 / 10 / 13</td><td>3 / 9 / 12</td></tr>
+<tr><td>2 级</td><td>6 / 14 / 18</td><td>5 / 13 / 17</td><td>4 / 12 / 16</td></tr>
+<tr><td>3 级</td><td>7 / 17 / 22*</td><td>6 / 16 / 21</td><td>5 / 15 / 20</td></tr></table></div>
+<p>* 三级大招打一级的理论值是 22，一级满血只有 20，实际扣 20。一级大招打二级扣 13，剩 12，打三级扣 12，剩 18。由于进化门槛较低，一级往往在满怒前就已进化。</p>
+<p>双方只打普攻，不计回血、城防和技能时，同级击倒分别需要 4、5、6 击。一级打三级需要 10 击，三级打一级需要 3 击。两人同一轮都命中时可以一起倒地。</p>
+</section>
+<section id="wall"><h2>03　城堡攻防</h2><p>每座城堡 48 点耐久。下表按无护盾、狂暴前计算。有战宠时大招先打宠，另有城墙溅射。没有存活战宠时改为直接攻城，两种城伤不叠加。</p>
+<div class="wrap"><table><tr><th>战宠等级</th><th>普攻城</th><th>满蓄力攻城</th><th>大招直击</th><th>大招溅射</th><th>城堡反击</th></tr>
+<tr><td>1 级</td><td>3</td><td>5.4</td><td>8</td><td>3</td><td>4</td></tr>
+<tr><td>2 级</td><td>4</td><td>7.2</td><td>10</td><td>4</td><td>4</td></tr>
+<tr><td>3 级</td><td>5</td><td>9</td><td>12</td><td>5</td><td>4</td></tr></table></div>
+<ul><li>开局前 10 秒内，尚未孵化的一方有护蛋结界，阻挡战宠直接攻城，答题扣城照常。孵化或到 10 秒即失效。城堡仍能开火，撞上结界的强化攻击仍消耗蓄力。</li><li>城伤 = 2 + 等级 + 本击消耗蓄力 × 0.4。大招直击 = 6 + 2 × 等级。累计战斗时间满 45 秒，这两类直击乘 1.45。答题城伤和大招溅射不变。</li>
+<li>战宠走过全程的 81% 后，敌方城堡每 1.25 战斗秒开火一次，无视防御。只挨塔打，从满血击倒分别需 5、7、8 次。</li>
+<li>城墙剩余超过 33.6 为完整，降至 33.6 及以下出现战损，14.4 及以下重伤，0 破城。首次降到 14.4 及以下且仍存活，获得 2.25 秒免城伤护盾和 25 怒气。触发护盾的那一击照常结算，直接破城不会触发。</li>
+<li>破城立即判负，同一轮双破为平局。整局限时到达后比城堡剩余耐久，按实际小数比较。战宠血量不参与判胜。城堡和战宠血量文字向上取整，内部扣血保留两位小数。</li></ul></section><section id="energy"><h2>04　答题怎样转成伤害</h2>
+<p>双方共用同一个年级、题库、难度和选项顺序。每题的能量由难度决定。答题更快不会降低奖励。</p>
+<table><tr><th>年级</th><th>基础</th><th>进阶</th></tr><tr><td>一年级、二年级</td><td>3</td><td>4</td></tr><tr><td>三年级至初一</td><td>5</td><td>8</td></tr></table>
+<p>计算器只计基础数值和通用穿透，未计入战宠特性和单人关卡加成。标准模式答对得基础能量 T。亲子模式指定一方让分，答对得 T × 选定比例（10% 至 90% 每隔 10% 一档，另有 95%），另一方仍得 T。抢答奖励只在双方都答对，且主屏收到答案的时间相差超过 0.2 秒时发放。先答对的一方额外扣对方城堡 0.4 点，护盾仍可抵挡。单人训练不让分。</p>
+<p>例如，双方同做初一进阶题，家长选 80%，双方答对，家长提前 0.5 秒。家长得 6.4 点，直接扣城 2.83，孩子得 8 点，直接扣城 3.04。答对题数和进化保底不打折。</p>
+<div class="wrap"><table><tr><th>结算项目</th><th>答对</th><th>答错 / 跳过 / 超时</th></tr>
+<tr><td>直接扣城</td><td>0.38E + 抢答奖励</td><td>0</td></tr>
+<tr><td>进化能量</td><td>E</td><td>0</td></tr>
+<tr><td>本题增加蓄力</td><td>1.6E</td><td>0</td></tr>
+
+<tr><td>答题怒气</td><td>5.5E，从第 3 连对起为 5.9E</td><td>0，连对清零</td></tr></table></div>
+<p>答错不会扣自己的血，也不会清除旧蓄力。已发起的攻击、城防、反击、存量蓄力和满怒大招仍可能造成伤害。单人训练答对后约 0.48 秒换题，答错后约 1.55 秒。同步答题在双方都提交后约 0.85 秒换题。全局到时未交齐的题不发战斗奖励。</p>
+<p>错题通常间隔 2～4 题重做，队列拥挤时可能更晚。每题最多重做两次，答对照常计分。双人模式一方答错即可共同重做。短局结束时未排到的错题保留在结算里。</p></section>
+<section><h2>05　进化、怒气和行动细节</h2><ul><li>攻击命中战宠时，减伤、花盾和生命值结算后，多出的伤害按 12% 穿透城堡，单击最多 2.5 点。赤焰龙皇大招增伤 25%，穿透比例 20%，上限 5 点。三级龙皇打剩余 5 血且无盾无减伤的三级战宠时，城堡共受 9 点伤害，其中基础 5 点，穿透 4 点。城盾仍可抵挡。</li><li>曜日花皇的额外治疗最多存 3 点花盾。圣鹿和巨兽的额外修复最多存 1.5 点城盾。流光孔雀进化后抵挡下一击最多 2 点城伤。深海船长大招后，对方每次获得怒气时扣除 40%，累计最多扣 12 点，连续施加最多积压 18 点。</li>
+<li>首次答对孵化并自动出击，玩家只需答题。累计能量 9 或答对 4 题升二级，累计能量 21 或答对 9 题升三级。每次答对至多进化一级。升级加上生命上限的增量，再回 3 点，不超过上限。</li>
+<li>出击时蓄力可累计。每次普通攻击自动取用可用蓄力与本级单击上限的较小值，剩余留给下次。未命中或出手前被击倒时未用掉的强化蓄力退回。已开始的攻击按发起时等级计算。</li>
+<li>每次受伤额外加 min（5，实际掉血 × 0.45）怒气。满 100 怒自动出击，溢出部分留给下次大招，通常最多存 6 点，星河灵猫 14 点，金羽凤凰 12 点，未孵化、休整或正在出手时等待。进化演出优先。大招不消耗蓄力。双方同时开大时在场中交锋。</li>
+<li>战宠倒地休整 3 秒，保留形态、能量和剩余蓄力，满血复活。若敌人已越过中线，复活会把它退到距其出发点 47% 的位置，造成 3 点无视防御伤害，再击退 3% 路程。</li>
+<li>全程移动约 2.05 战斗秒，普通与强化攻击前摇约 0.275 / 0.37 秒，打宠间隔至少 1.1 秒，攻城至少 1.5 秒。普攻、强化、大招命中存活战宠时分别击退 2.5%、9%、25% 路程。</li>
+<li>演出期间可以继续答题，题目时间、整局时间和城堡护盾继续计时，战场移动及交锋暂缓。大招演出结束约 0.22 战斗秒后命中。普通孵化与二级进化演出 1.65 秒，三级 1.93 秒，大招 1.72 秒，精简模式均 0.85 秒。非精简模式强化和大招命中分别附加约 55 / 110 毫秒碰撞停顿。</li>
+<li>单题或整局任一不限时，双方停答且没有新行动后，战场约 3.8 秒后结束当前攻击并待机。双方都限时则持续战斗。暂停冻结比赛。单人第一关只需答对三题，没有攻城伤害和大招。</li></ul></section>
+<section id="test"><h2>06　对战模拟</h2><p>每组 400 局，单题 15 秒，整局 75 秒，轮换蓝橙。双方同题，表内先列较快一方，作答时间上下浮动 20%。一年级基础题用 1 和 3 秒，初一进阶题用 4 和 8 秒。</p><div class="wrap"><table><tr><th>题库</th><th>正确率</th><th>快方能量</th><th>快方胜</th><th>慢方胜</th><th>平</th></tr>
+<tr><td>一年级</td><td>80 / 80</td><td>100%</td><td>225</td><td>174</td><td>1</td></tr><tr><td>初一</td><td>80 / 80</td><td>100%</td><td>229</td><td>167</td><td>4</td></tr><tr><td>一年级</td><td>70 / 90</td><td>100%</td><td>97</td><td>300</td><td>3</td></tr><tr><td>初一</td><td>70 / 90</td><td>100%</td><td>101</td><td>294</td><td>5</td></tr><tr><td>一年级</td><td>90 / 80</td><td>100%</td><td>321</td><td>77</td><td>2</td></tr><tr><td>一年级</td><td>90 / 80</td><td>80%</td><td>167</td><td>233</td><td>0</td></tr><tr><td>初一</td><td>90 / 80</td><td>100%</td><td>280</td><td>115</td><td>5</td></tr><tr><td>初一</td><td>90 / 80</td><td>80%</td><td>141</td><td>255</td><td>4</td></tr></table></div><p>正确率按百分数列出。让分只降低快方的答题能量，不能保证胜率各半。实际表现受反应、网络延迟和题目熟悉程度影响。</p></section></main><script>
+const el=id=>document.getElementById(id),R=n=>Math.round(n*100)/100
+function update(){
+ const a=el('a').selectedIndex,b=el('b').selectedIndex,T=+el('tier').value,mode=el('outcome').selectedIndex
+ const E=mode===2?0:R(T*Number(el('family').value)/100)
+ const cap=6+2*a,charge=R(E*1.6),spent=Math.min(cap,charge)
+ const hp=20+b*5,hit=R(5+a+spent-b),big=14+4*a-b
+
+ el('res').innerHTML='本题奖励 <b>'+R(E)+'</b>　直接扣城 <b>'+R(.38*E+(mode===1?.4:0))+'</b>　进化 +'+R(E)+'　怒气 +'+R(E*(+el('combo').value>=3?5.9:5.5))+'<br>'+
+ ('蓄力 +'+charge+'，本击用 '+spent+'，剩 '+R(charge-spent))+
+ '<br>下一次近身命中扣 <b>'+hit+'</b>，对方剩 '+R(hp-hit)+' / '+hp+
+ '。若直接打城则扣 '+R(3+a+spent*.4)+'。<br>满怒大招打宠扣 <b>'+Math.min(big,hp)+'</b>，对方剩 '+Math.max(0,hp-big)+' / '+hp+'，城堡另扣 '+R(3+a+Math.max(0,big-hp)*.12)+'。若无守宠，直接扣城 '+(8+2*a)+'。'
+}
+document.addEventListener('input',update);update()
+</script></html>

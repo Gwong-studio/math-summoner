@@ -1,0 +1,550 @@
+{
+  "books": [
+    {
+      "name": "一元方程",
+      "grade": "初一",
+      "questions": [
+        {
+          "text": "4x ＋ 5 ＝ 29",
+          "answer": 6,
+          "hint": "先减 5，再除以 4",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "7x ＋ 5 ＝ 75",
+          "answer": 10,
+          "hint": "先减 5，再除以 7",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x ＋ 3 ＝ 91",
+          "answer": 11,
+          "hint": "先减 3，再除以 8",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x ＋ 5 ＝ 93",
+          "answer": 11,
+          "hint": "先减 5，再除以 8",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6x ＋ 2 ＝ 38",
+          "answer": 6,
+          "hint": "先减 2，再除以 6",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5x ＋ 7 ＝ 57",
+          "answer": 10,
+          "hint": "先减 7，再除以 5",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x ＋ 5 ＝ 29",
+          "answer": 3,
+          "hint": "先减 5，再除以 8",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x ＋ 4 ＝ 20",
+          "answer": 2,
+          "hint": "先减 4，再除以 8",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4x ＋ 6 ＝ 38",
+          "answer": 8,
+          "hint": "先减 6，再除以 4",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2x ＋ 8 ＝ 24",
+          "answer": 8,
+          "hint": "先减 8，再除以 2",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9x ＋ 2 ＝ 47",
+          "answer": 5,
+          "hint": "先减 2，再除以 9",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4x ＋ 6 ＝ 18",
+          "answer": 3,
+          "hint": "先减 6，再除以 4",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "3x ＋ 4 ＝ 31",
+          "answer": 9,
+          "hint": "先减 4，再除以 3",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5x ＋ 9 ＝ 19",
+          "answer": 2,
+          "hint": "先减 9，再除以 5",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x ＋ 7 ＝ 31",
+          "answer": 3,
+          "hint": "先减 7，再除以 8",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x ＋ 2 ＝ 90",
+          "answer": 11,
+          "hint": "先减 2，再除以 8",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6x ＋ 7 ＝ 73",
+          "answer": 11,
+          "hint": "先减 7，再除以 6",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "7x ＋ 2 ＝ 58",
+          "answer": 8,
+          "hint": "先减 2，再除以 7",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4x ＋ 7 ＝ 47",
+          "answer": 10,
+          "hint": "先减 7，再除以 4",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5x ＋ 2 ＝ 37",
+          "answer": 7,
+          "hint": "先减 2，再除以 5",
+          "difficulty": "基础",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2(x − 8) ＝ 8",
+          "answer": 12,
+          "hint": "先除以 2，再加 8",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4(x − 9) ＝ 20",
+          "answer": 14,
+          "hint": "先除以 4，再加 9",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5(x − 6) ＝ 15",
+          "answer": 9,
+          "hint": "先除以 5，再加 6",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "3(x − 5) ＝ 12",
+          "answer": 9,
+          "hint": "先除以 3，再加 5",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6(x − 6) ＝ 12",
+          "answer": 8,
+          "hint": "先除以 6，再加 6",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4(x − 2) ＝ 32",
+          "answer": 10,
+          "hint": "先除以 4，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9(x − 2) ＝ 18",
+          "answer": 4,
+          "hint": "先除以 9，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "3(x − 2) ＝ 24",
+          "answer": 10,
+          "hint": "先除以 3，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6(x − 2) ＝ 30",
+          "answer": 7,
+          "hint": "先除以 6，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5(x − 4) ＝ 25",
+          "answer": 9,
+          "hint": "先除以 5，再加 4",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5(x − 2) ＝ 25",
+          "answer": 7,
+          "hint": "先除以 5，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4(x − 5) ＝ 12",
+          "answer": 8,
+          "hint": "先除以 4，再加 5",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9(x − 7) ＝ 72",
+          "answer": 15,
+          "hint": "先除以 9，再加 7",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "7(x − 4) ＝ 21",
+          "answer": 7,
+          "hint": "先除以 7，再加 4",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "7(x − 4) ＝ 28",
+          "answer": 8,
+          "hint": "先除以 7，再加 4",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9(x − 2) ＝ 63",
+          "answer": 9,
+          "hint": "先除以 9，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9(x − 3) ＝ 45",
+          "answer": 8,
+          "hint": "先除以 9，再加 3",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9(x − 2) ＝ 72",
+          "answer": 10,
+          "hint": "先除以 9，再加 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "7(x − 5) ＝ 35",
+          "answer": 10,
+          "hint": "先除以 7，再加 5",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6(x − 9) ＝ 12",
+          "answer": 11,
+          "hint": "先除以 6，再加 9",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x − 3 ＝ 85",
+          "answer": 11,
+          "hint": "先加 3 再除以 8",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "7x − 5 ＝ 65",
+          "answer": 10,
+          "hint": "先加 5 再除以 7",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4x − 5 ＝ 43",
+          "answer": 12,
+          "hint": "先加 5 再除以 4",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x − 9 ＝ 87",
+          "answer": 12,
+          "hint": "先加 9 再除以 8",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2x − 7 ＝ 1",
+          "answer": 4,
+          "hint": "先加 7 再除以 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "3x − 4 ＝ 8",
+          "answer": 4,
+          "hint": "先加 4 再除以 3",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2x − 7 ＝ 3",
+          "answer": 5,
+          "hint": "先加 7 再除以 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6x − 9 ＝ 9",
+          "answer": 3,
+          "hint": "先加 9 再除以 6",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6x − 9 ＝ 45",
+          "answer": 9,
+          "hint": "先加 9 再除以 6",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2x − 2 ＝ 12",
+          "answer": 7,
+          "hint": "先加 2 再除以 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "6x − 9 ＝ 57",
+          "answer": 11,
+          "hint": "先加 9 再除以 6",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5x − 3 ＝ 27",
+          "answer": 6,
+          "hint": "先加 3 再除以 5",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "4x − 7 ＝ 5",
+          "answer": 3,
+          "hint": "先加 7 再除以 4",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "3x − 6 ＝ 6",
+          "answer": 4,
+          "hint": "先加 6 再除以 3",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2x − 6 ＝ 8",
+          "answer": 7,
+          "hint": "先加 6 再除以 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "3x − 9 ＝ -3",
+          "answer": 2,
+          "hint": "先加 9 再除以 3",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "5x − 3 ＝ 47",
+          "answer": 10,
+          "hint": "先加 3 再除以 5",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "2x − 5 ＝ 5",
+          "answer": 5,
+          "hint": "先加 5 再除以 2",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "9x − 3 ＝ 87",
+          "answer": 10,
+          "hint": "先加 3 再除以 9",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        },
+        {
+          "text": "8x − 7 ＝ 33",
+          "answer": 5,
+          "hint": "先加 7 再除以 8",
+          "difficulty": "进阶",
+          "step": 1,
+          "max": null,
+          "negative": null
+        }
+      ]
+    }
+  ]
+}
