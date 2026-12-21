@@ -11,5 +11,15 @@ Math Summoner Noncommercial License 1.0
 3. 分享时请保留原署名、项目链接、本许可和适用的第三方声明。分享安装包时可在下载页或随附文件中提供这些信息。修改版须标明修改内容，不得冒充官方版本或暗示原作者背书。原项目内容仍受本许可约束。
 4. 本许可不限制法律允许的使用，也不授予商标权。在法律允许的范围内，本项目按现状提供，不作担保。
 
-English summary (the Chinese terms above govern)
-You may play, study, copy, modify and share the game free of charge for noncommercial purposes. Keep attribution, the project link, this license and third-party notices. Identify modifications and do not imply endorsement. Commercial exploitation, including paid downloads, in-game ads and paid course bundles, requires separate written permission. This applies only to material the rights holders can license. Third-party terms remain in effect. Provided as is, subject to applicable law.
+English translation (the Chinese terms above govern)
+
+Scope
+This license covers only original code, documentation, question banks, artwork, audio and the corresponding content of installation packages that the rights holders are entitled to license under these terms. Third-party components and assets remain subject to their own licenses. See node-license.txt for Node.js and web/LICENSE-QR.txt for the QR code component. Versions and services not provided here are excluded.
+
+1. You may play, study, research, copy and modify the project free of charge. You may share original and modified versions free of charge for noncommercial purposes. Family use, charitable teaching and free classroom exercises are permitted.
+
+2. Without separate written permission from the rights holders, you may not use the licensed material for commercial gain. Prohibited uses include selling the game, reselling installers, charging for downloads or unlocks, monetizing the game with ads, and using it to promote or provide paid courses, paid memberships or commercial products. Renaming, reskinning, repackaging or offering a free copy to attract paying customers does not remove these restrictions.
+
+3. When sharing, retain the attribution above, the project link, this license and applicable third-party notices. For installers, these may appear on the download page or in accompanying files. Identify your changes and do not present a modified version as official or imply the original author's endorsement. The original material remains subject to these terms.
+
+4. These terms do not restrict uses allowed by law or grant trademark rights. To the extent permitted by law, the project is provided as is without warranty.
