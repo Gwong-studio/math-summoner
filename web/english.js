@@ -1,5 +1,13 @@
 // UI text and game data. Keep network messages and save keys language-neutral.
 const englishLabels = {
+ "请使用支持 WebSocket 的浏览器": "Use a browser with WebSocket support",
+ "在线房间 · 扫码连接手柄": "Online · Scan to join",
+ "正在连接房间…": "Connecting…",
+ "手柄连接中 · 可用键盘": "Connecting · Keyboard ready",
+ "请重新扫码": "Scan again",
+ "返回主屏，扫描当前席位的二维码。": "Scan the current QR code on the main screen.",
+ "用手机扫描对应颜色的二维码，请勿分享二维码。": "Scan your team's QR code. Keep the code private.",
+ "请检查网络，或重新扫描主屏上的二维码。": "Check your connection or scan the latest QR code.",
  "石甲仔": "Pebble",
  "滚岩兽": "Boulder",
  "山堡巨兽": "Fortress Rex",

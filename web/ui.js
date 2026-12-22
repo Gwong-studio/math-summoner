@@ -42,6 +42,7 @@ function act(m){
  const last=outbox[outbox.length-1]
  if(m.petReceipt&&last&&last!==sent&&last.m.petReceipt)outbox.pop()
  outbox.push({id:Math.random().toString(36).slice(2),m})
+ if(relay){relay.flush();return}
  if(phone&&pollTimer!==null&&!dead){
   clearTimeout(pollTimer)
   pollTimer=setTimeout(poll,0)
@@ -242,7 +243,7 @@ function pairButton(open){
 }
 function pairScreen(){
  const cards=S.p.slice(0,S.solo?1:2).map((_,i)=>'<div class="s'+i+'"><strong>'+color[i]+'方 · '+(online[i]?'已连接':local[i]?'键盘':'等待扫码')+'</strong>'+qr(i)+'</div>').join('')
- return '<section class="pairScreen"><h2>扫码连接手柄</h2><p>手机与电脑或电视连同一个 Wi-Fi，扫描对应颜色的二维码。</p><div>'+cards+'</div><footer class="dialogActions"><button class="primaryPlay" onclick="setPairing(false)">进入游戏</button><button onclick="setPairing(false);home()">返回大厅</button></footer></section>'
+ return '<section class="pairScreen"><h2>扫码连接手柄</h2><p>'+(relay?'用手机扫描对应颜色的二维码，请勿分享二维码。':'手机与电脑或电视连同一个 Wi-Fi，扫描对应颜色的二维码。')+'</p><div>'+cards+'</div><footer class="dialogActions"><button class="primaryPlay" onclick="setPairing(false)">进入游戏</button><button onclick="setPairing(false);home()">返回大厅</button></footer></section>'
 }
 function setPairing(show){
  if(show){
@@ -259,7 +260,7 @@ function pad(s){
  if(lobbyDraft&&(s.lobbyReceipt===lobbyDraft.receipt||Date.now()>lobbyDraft.until))lobbyDraft=null
  snap=s;if(s?.pairing&&editing)closeRules(false);if($('roster')&&(s?.phase!=='lobby'||s?.pairing))closeRoster();onBookState(s)
  if(editing&&(!s||s.phase!=='lobby'))closeRules(false)
- if(!s){$('partnerReveal')?.remove();app.classList.remove('padLobby');app.innerHTML='<h2>正在连接电脑或电视…</h2><p>请检查 Wi-Fi，或用另一部手柄显示二维码重新连接。</p>';lastKey='';return}
+ if(!s){$('partnerReveal')?.remove();app.classList.remove('padLobby');app.innerHTML='<h2>正在连接电脑或电视…</h2><p>'+(relay?'请检查网络，或重新扫描主屏上的二维码。':'请检查 Wi-Fi，或用另一部手柄显示二维码重新连接。')+'</p>';lastKey='';return}
  renderPad(lobbyView(s))
 }
 function renderPad(s){
@@ -309,12 +310,13 @@ function submitAnswer(id,k){
  Array.from(document.querySelectorAll('.answers button')).forEach(b=>b.disabled=true)
  act({type:'answer',id,k});tone(480)
 }
-function url(i){return 'http://'+ips[ip]+':'+location.port+'/#'+seats[i]+'.'+i}
+function url(i){return relay?relay.link(i):'http://'+ips[ip]+':'+location.port+'/#'+seats[i]+'.'+i}
 const qrCache=new Map()
 function qr(i){
+ if(relay&&!relay.ready())return '<small class="roomWait">正在连接房间…</small>'
  if(qrCache.has(url(i)))return qrCache.get(url(i))
  const code=qrcode(0,'M');code.addData(url(i));code.make()
- const html='<a href="'+url(i)+'" target="_blank">'+code.createSvgTag({cellSize:4,margin:14,scalable:true})+'</a>'
+ const html='<a href="'+url(i)+'" target="_blank" rel="noopener noreferrer">'+code.createSvgTag({cellSize:4,margin:14,scalable:true})+'</a>'
  qrCache.set(url(i),html);return html
 }
 let events=[{},{}],lastPhase='',questionKey=''
@@ -411,7 +413,7 @@ function modePicker(a,b){
  const course='<div class="course">'+field('g',grades[a.g])+field('style',difficulty[a.style])+'</div>'+field('bank',bankNames(a.g)[a.bank])
 
  const sub=S.solo?'<small>'+(online[0]?'在手机上点「准备出战」':'扫码准备，或按 1 开战')+'</small>':'<button class="parentLink" onclick="openRules()">'+familyText(S.rules)+' ▾</button>'
- return '<div class="mid picker"><div class="choices">'+players+'</div>'+course+sub+'<div class="wifi">同一 Wi-Fi 扫码 <button onclick="switchIp()">'+ips[ip]+(ips.length>1?' ⇄':'')+'</button></div></div>'
+ return '<div class="mid picker"><div class="choices">'+players+'</div>'+course+sub+'<div class="wifi">'+(relay?(relay.ready()?'在线房间 · 扫码连接手柄':'手柄连接中 · 可用键盘'):'同一 Wi-Fi 扫码 <button onclick="switchIp()">'+ips[ip]+(ips.length>1?' ⇄':'')+'</button>')+'</div></div>'
 }
 function solo(){S.challenge=null;S.solo=!S.solo;if(S.solo)selectStage(frontier());S.p[0].ready=false;local[0]=false;S.p[1].ready=S.solo;local[1]=false}
 function switchIp(){ip=(ip+1)%ips.length;lastKey=''}
@@ -657,20 +659,8 @@ function draw(){
  if($('count'))$('count').textContent=Math.ceil(-S.time/1000)
  S.p.forEach((p,i)=>{drawMob(p,i,lobby);if($('grow'+i)&&p.q)$('grow'+i).style.width=(p.waiting?0:Math.min(100,(S.time-p.q.start)/p.q.t/10))+'%'})
 }
-async function loop(){
- let start=Date.now(),hostChanged=false
- try{
- let c=window.AbortController?new AbortController():{abort(){}},tm=setTimeout(()=>c.abort(),2800)
- let res=await fetch('/'+token,{method:'POST',headers:{'X-Game':'1','Content-Type':'application/json'},body:JSON.stringify(phone?(outbox[0]||{}):[view(0),view(1)]),signal:c.signal})
- clearTimeout(tm)
- if(!res.ok)throw Error('offline')
- let data=await res.json()
- if(phone){if(data&&sent&&outbox[0]===sent)outbox.shift();pad(data)}
- else{
-  if(!seats.length){ips=data.ips;seats=data.seats}
-  online=data.online
-  hostChanged=data.queue.length>0
-  for(let [i,m] of data.queue){
+function receiveCommands(queue){
+  for(let [i,m] of queue){
    if(!m||typeof m!=='object')continue
    if(m.type==='pair'&&typeof m.show==='boolean'&&(!S.solo||i===0)){setPairing(m.show);continue}
    if(S.pairing)continue
@@ -688,6 +678,21 @@ async function loop(){
    if(m.type==='solo'&&i===0&&S.phase==='lobby'&&(!online[1]||S.solo))solo()
    if(!S.solo||i===0)command(i,m)
   }
+}
+async function loop(){
+ let start=Date.now(),hostChanged=false
+ try{
+ let c=window.AbortController?new AbortController():{abort(){}},tm=setTimeout(()=>c.abort(),2800)
+ let res=await fetch('/'+token,{method:'POST',headers:{'X-Game':'1','Content-Type':'application/json'},body:JSON.stringify(phone?(outbox[0]||{}):[view(0),view(1)]),signal:c.signal})
+ clearTimeout(tm)
+ if(!res.ok)throw Error('offline')
+ let data=await res.json()
+ if(phone){if(data&&sent&&outbox[0]===sent)outbox.shift();pad(data)}
+ else{
+  if(!seats.length){ips=data.ips;seats=data.seats}
+  online=data.online
+  hostChanged=data.queue.length>0
+  receiveCommands(data.queue)
  }
  dead=false
  }catch(e){dead=true;if(phone){lastKey='';app.innerHTML='<h2>正在重新连接…</h2><p>可用另一部手机点「显示二维码」重新扫码。</p>'}}
@@ -697,8 +702,8 @@ async function loop(){
 let sent,savedPets
 function poll(){pollTimer=null;sent=outbox[0];loop()}
 if(!window.fetch||!window.Promise)app.textContent='请更新 Android System WebView'
-else if(!token){app.textContent='请用手机扫描电脑或电视上的二维码，或使用启动游戏.cmd 打开主屏。'}
-else if(phone){document.body.className='phone s'+me;app.innerHTML='<h2>正在连接游戏…</h2>';poll()}
+else if(!relay&&!token){app.textContent='请用手机扫描电脑或电视上的二维码，或使用启动游戏.cmd 打开主屏。'}
+else if(phone){document.body.className='phone s'+me;app.innerHTML='<h2>正在连接游戏…</h2>';if(relay)relay.start();else poll()}
 else{
  try{
   const stored=localStorage.getItem('summonerPets')
@@ -706,7 +711,7 @@ else{
  }catch{}
  try{own=JSON.parse(localStorage.getItem('summonerLibrary')||'[]');catalogRev=own.length?Date.now():0}catch{}
  try{saveRules(JSON.parse(localStorage.getItem('summonerRules3'))||defaults)}catch{}
- app.innerHTML='<h2>正在打开双城战场…</h2>';poll()
+ app.innerHTML='<h2>正在打开双城战场…</h2>';if(relay)relay.start();else poll()
  let last=performance.now()
  setInterval(()=>{
  let now=performance.now(),dt=Math.min(now-last,250);last=now
