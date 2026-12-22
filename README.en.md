@@ -2,14 +2,16 @@
 
 [中文](README.md) · [Noncommercial license](LICENSE.txt)
 
-Practice mental math in 120 solo stages or play a two-player duel on one screen. Answer correctly to hatch and evolve a pet, unlock allies and attack the other castle. Choose from 28 topics for grades 1–7, with 6,720 built-in questions on Windows.
+Practice mental math in 120 solo stages or play a two-player duel on one screen. Answer correctly to hatch and evolve a pet, unlock allies and attack the other castle. Choose from 28 topics for grades 1–7, with 6,720 built-in questions on Windows and Android TV.
 
 ## Install
 
 - **Windows (64-bit)** — [Download the latest ZIP with source](https://github.com/Gwong-studio/math-summoner/archive/refs/heads/main.zip), extract it and double-click **启动游戏.cmd**. Keep the console window open. Press F11 for full screen.
-- **Android TV** — [Download the 1.0.3 APK (3,360 questions)](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.3-bilingual/Math-TV-1.0.3-bilingual.apk) and copy it to a USB drive. Open the file in your TV's file manager, install it and launch **数学召唤师·闯关**. Requires Android 6 or later, an up-to-date WebView and permission to install APKs.
+- **Android TV** — [Download the 1.0.4 APK](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.4-bilingual/Math-TV-1.0.4-bilingual.apk) and copy it to a USB drive. Open the file in your TV's file manager, install it and launch **数学召唤师·闯关**. Requires Android 6 or later, an up-to-date WebView and permission to install APKs.
 
-## Windows updates
+[APK SHA-256 checksum](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.4-bilingual/Math-TV-1.0.4-bilingual.apk.sha256). Before upgrading from 1.0.3, save your progress code and export custom decks. Install over the existing app. Stop if Android reports a downgrade or signature mismatch.
+
+## Windows and Android TV updates
 
 Review the last 30 unresolved Blue mistakes on the host. Clear the campaign to unlock Daily, Endless and Random Pet challenges. Practice leaves campaign progress unchanged. Untimed stages now get harder gradually and ease up after three consecutive losses. Duels adjust fort damage by grade, difficulty and timers.
 
