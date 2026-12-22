@@ -3,9 +3,19 @@ const app=document.getElementById('app'),$=s=>document.getElementById(s)
 const [token,side]=location.hash.slice(1).split('.'),phone=side!==undefined,me=+side||0
 const color=['蓝','橙'],abc='ABCD',keys=['ASDF','JKL;']
 const crop=[[32,175,245,190],[334,95,362,270],[725,0,529,368],[17,543,263,187],[302,441,392,295],[694,368,560,374],[8,943,242,212],[287,852,378,320],[665,744,589,438]]
+// Remove the translucent matte on guide thumbnails without keying out white fur.
+// The cat and cloud frames have denser halos than the other portraits.
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs>
+  <filter id="guideSoft"><feComponentTransfer><feFuncA type="table" tableValues="0 0 .08 .23 .38 .5 .62 .74 .84 .94 1"/></feComponentTransfer></filter>
+  <filter id="guideCloud"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 .01 .14 .39 .65 .81 .92 .98 1"/></feComponentTransfer></filter>
+  <filter id="guideCat"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 .08 .44 .82 .97 1"/></feComponentTransfer></filter>
+ </defs>
+</svg>`)
 function portrait(id,n){
+ const matte=id===8?'guideCat':id===23?'guideCloud':'guideSoft'
  const index=roster.indexOf(id),j=(index%15)*3+n
- return '<span class="sprite portrait" style="--pad:75%;aspect-ratio:4/3;background-image:url(guide'+Math.floor(index/15)+'.png);background-size:500% 900%;background-position:'+j%5*25+'% '+Math.floor(j/5)*12.5+'%"></span>'
+ return '<span class="sprite portrait" style="--matte:url(#'+matte+');--pad:75%;aspect-ratio:4/3;background-image:url(guide'+Math.floor(index/15)+'.png);background-size:500% 900%;background-position:'+j%5*25+'% '+Math.floor(j/5)*12.5+'%"></span>'
 }
 function sprite(p,l,cls=''){
  if(phone)return portrait(p,l)

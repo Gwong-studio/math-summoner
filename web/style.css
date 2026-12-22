@@ -402,7 +402,8 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 /* Sealed gallery portraits and first-clear reward */
 #roster .lockedCard:not([aria-pressed=true]){background:radial-gradient(ellipse at 50% 34%,#5876a4,#273f68 60%,#152747);border-color:#547198;color:#d7e4fa}
 .sealed{position:relative}
-.sealed .sprite{filter:brightness(0);opacity:.79}
+.portrait{filter:var(--matte)}
+.sealed .sprite{filter:var(--matte) brightness(0);opacity:.79}
 .petLock{width:1.47em;height:auto;position:absolute;bottom:.14em;right:8%;pointer-events:none}
 .evolution .sealed .petLock{right:5%;bottom:.2em;width:1.65em}
 #partnerReveal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;font-size:min(4.22vw,3.55vh);background:radial-gradient(ellipse at center,#0a478fe8,#041332f7 75%);color:white;text-align:center;isolation:isolate}
