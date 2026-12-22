@@ -1,6 +1,6 @@
 .locale,.phone .padPet select.locale{font:700 1.08vw Arial,sans-serif;width:9vw;color:#fff;background:#092450;border:2px solid #ffd567;border-radius:2em;margin:0;padding:.45em .3em;text-align:center}
 #top .locale{position:absolute;left:16vw;top:.86vw}
-.phone .padPet select.locale{font-size:13px;width:27%;padding:5px 0}
+.phone .padPet select.locale{font-size:13px;width:30%;min-width:82px;padding:5px 0}
 .enTitle{position:absolute;left:50%;top:0;transform:translateX(-50%) skew(-6deg);font:1000 3.1vw/1.3 Arial,sans-serif;color:#fff3b1;text-shadow:0 .22vw #d47708,0 .42vw #592008,0 .58vw .45vw #08204f;white-space:nowrap;-webkit-text-stroke:.08vw #994010}
 :lang(en) .guideLink{font-size:1.18vw}
 html[lang=en] body{font-family:Arial,sans-serif}

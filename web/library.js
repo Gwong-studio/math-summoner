@@ -1,7 +1,7 @@
 // Only the host owns the catalogue. A blue controller can request a snapshot while browsing.
 let own=[],catalogRev=0,library=null,receipt=null,delivery=null,awaiting='',requested=false
 const gradeBooks=g=>own.filter(b=>b.grade===g)
-const bankNames=g=>['全库混练',...topics[g],...gradeBooks(g).map(b=>'★ '+safeText(b.name))]
+const bankNames=g=>['全部专题',...topics[g],...gradeBooks(g).map(b=>'★ '+safeText(b.name))]
 function rowsFor(g,b){
  if(!b)return printedBooks[g].flat()
  return b<=4?printedBooks[g][b-1]:gradeBooks(g)[b-5].items
@@ -12,16 +12,27 @@ function soloRow(p,d){
  const turn=d.fresh||0
  d.fresh=turn+1
  if(!d.topics?.length)d.topics=shuffled([0,1,2,3])
+ const unlimited=S.opponent?.advanced!==undefined
+ const pct=tutorial()?0:unlimited?S.opponent.advanced:10+Math.floor(S.stage/10)*4
+ const offset=unlimited?50:0
+ const tier=p.style||(Math.floor(((turn+1)*pct+offset)/100)>Math.floor((turn*pct+offset)/100)?2:1)
+ // Give older unresolved mistakes a turn without overriding topic rotation or scheduled retries.
+ const reinforce=unlimited&&S.rules.retry&&p===S.p[0]&&!tutorial()&&turn%6===2
+ const mistakes=reinforce?new Map(reviewPool().map(q=>[q.text,q.v])):null
+ const weak=row=>row[3]===tier&&mistakes.get(row[0])===row[1]
+ if(mistakes?.size&&!p.bank){
+  const i=d.topics.findIndex(t=>printedBooks[p.g][t].some(weak))
+  if(i>=0)d.topics.push(...d.topics.splice(i,1))
+ }
  const topic=p.bank?p.bank-1:d.topics.pop()
- const pct=tutorial()?0:10+Math.floor(S.stage/10)*4
- const tier=p.style||(Math.floor((turn+1)*pct/100)>Math.floor(turn*pct/100)?2:1)
  const key=[p.g,topic,tier].join('/')
  const recent=recentSolo.get(key)||[]
  if(!d[key]?.length){
   const pool=shuffled(printedBooks[p.g][topic].filter(r=>r[3]===tier))
   d[key]=pool.filter(r=>recent.includes(r[0])).concat(pool.filter(r=>!recent.includes(r[0])))
  }
- const row=d[key].pop()
+ const index=mistakes?.size?d[key].findIndex(r=>weak(r)&&!recent.includes(r[0])):-1
+ const row=index<0?d[key].pop():d[key].splice(index,1)[0]
  if(p===S.p[0]){
   recent.push(row[0])
   if(recent.length>24)recent.shift()
@@ -38,7 +49,7 @@ function fromBook(p,d){
   if(d.rows.length>1&&p.q&&d.rows[0][0]===p.q.text)d.rows.push(d.rows.shift())
  }
  const [text,v,h,difficulty,step,max,negative]=d.rows.shift()
- let q={text,v,h,step,max,negative,t:difficulty===2?(p.g<2?4:8):(p.g<2?3:5)}
+ let q={custom:p.bank>4,text,v,h,step,max,negative,t:difficulty===2?(p.g<2?4:8):(p.g<2?3:5)}
  q.choices=options(q)
  return q
 }
@@ -121,6 +132,7 @@ function bookCommand(m){
  }catch(e){receipt={id:m.id,message:e.message};bookNote(e.message)}
 }
 function closeLibrary(){
+ if(document.querySelector('#choiceSheet .choicesFor-bookGrade,#choiceSheet .choicesFor-bookStyle,#choiceSheet .choicesFor-bookTopic'))$('choiceSheet').remove()
  mirrored=false;library=null;document.getElementById('library')?.remove()
  if(!phone){S.panel=false;delivery=null}
 }
@@ -218,16 +230,21 @@ function showLibrary(){
  const ui=(id,text,off=false)=>'<button id="'+id+'" '+(off?'disabled':'')+'>'+text+'</button>'
  const controls=tv?'<small>用蓝方手机新建、导入或导出题库</small>':ui('createBook','新建')+ui('importBook','导入')+ui('exportBook','导出本库')+ui('backupBooks','导出全部自建',!own.length)+(custom?ui('removeBook','删除'):'')
  root.innerHTML='<section><header><h2>口算题库</h2><span>内置 28 份　自建 '+own.length+' 份</span>'+ui('exitBook','返回大厅')+'</header>'+
- '<div class="shelves"><aside><select id="bookGrade">'+opt(grades,g)+'</select><nav>'+names.map((n,i)=>'<button data-book="'+i+'" aria-pressed="'+(b===i)+'">'+n+'<small>'+rowsFor(g,i).length+'</small></button>').join('')+'</nav></aside>'+
- '<article><div class="filters"><select id="bookStyle">'+opt(['全部难度','基础','进阶'],style)+'</select><input id="bookQuery" placeholder="搜索题目" maxlength="26" value="'+safeText(term)+'">'+ui('findBook','搜索')+'</div>'+
+ '<div class="shelves"><aside><button id="bookGrade" aria-haspopup="dialog">'+grades[g]+' ▾</button>' + (phone?'<button id="bookTopic" aria-haspopup="dialog">'+names[b]+' ▾</button>':'<nav>'+names.map((n,i)=>'<button data-book="'+i+'" aria-pressed="'+(b===i)+'">'+n+'<small>'+rowsFor(g,i).length+'</small></button>').join('')+'</nav>')+'</aside>'+
+ '<article><div class="filters"><button id="bookStyle" aria-haspopup="dialog">'+['全部难度','基础','进阶'][style]+' ▾</button><input id="bookQuery" placeholder="搜索题目" maxlength="26" value="'+safeText(term)+'">'+ui('findBook','搜索')+'</div>'+
  '<ul>'+ (list||'<li>没有符合条件的题目</li>')+'</ul><div class="paging">'+ui('bookPrev','上一页',!page)+'<span>'+filtered.length+' 题　'+(page+1)+' / '+total+'</span>'+ui('bookNext','下一页',page>=total-1)+'</div></article></div>'+
- '<div id="bookNote">'+safeText(lastNote||(!b?'全库混练包含本年级四个内置专题':'选用后按当前难度抽题，搜索只用于查看'))+'</div>'+
+ '<div id="bookNote">'+safeText(lastNote||(!b?'全部专题包含本年级四个内置专题':'选用后按当前难度抽题，搜索只用于查看'))+'</div>'+
  '<footer><div>'+controls+'</div><div>'+ui('pairUse',(phone?snap:S).solo?'使用题库':'双方使用',!all.some(r=>!style||r[3]===style))+'</div></footer><input type="file" hidden id="bookFile" accept=".json,application/json"></section>'
  const click=(id,fn)=>{if($(id))$(id).onclick=fn}
  click('exitBook',()=>leaveBooks())
- $('bookGrade').onchange=e=>changeBook({g:+e.target.value,b:0,term:''})
+ const filter=(id,title,labels,index,apply)=>click(id,()=>{
+  const options=labels.map((label,i)=>'<button data-index="'+i+'" aria-pressed="'+(i===index)+'">'+label+'</button>').join('')
+  showPicker(id,title,'选择要预览的题目',options,$(id),apply)
+ })
+ if(phone)filter('bookTopic','练习内容',names.map((name,i)=>name+' · '+rowsFor(g,i).length+' 题'),b,i=>changeBook({b:i,term:'',style:0}))
+ filter('bookGrade','练习年级',grades,g,i=>changeBook({g:i,b:0,term:''}))
  root.querySelectorAll('[data-book]').forEach(btn=>btn.onclick=()=>changeBook({b:+btn.dataset.book,term:'',style:0}))
- $('bookStyle').onchange=e=>changeBook({style:+e.target.value})
+ filter('bookStyle','题目难度',['全部难度','基础','进阶'],style,i=>changeBook({style:i}))
  click('findBook',()=>changeBook({term:$('bookQuery').value.trim()}))
  $('bookQuery').onkeydown=e=>{if(e.key==='Enter')$('findBook').click()}
  click('bookPrev',()=>changeBook({page:page-1}));click('bookNext',()=>changeBook({page:page+1}))
@@ -235,7 +252,10 @@ function showLibrary(){
  click('importBook',()=>$('bookFile').click())
  $('bookFile').onchange=e=>{importBooks(e.target.files[0]);e.target.value=''}
  click('exportBook',()=>exportBooks(false));click('backupBooks',()=>exportBooks(true))
- click('removeBook',()=>{let name=gradeBooks(g)[b-5].name;if(confirm(tr('删除自建题库')+' “'+name+'”?'))submitBook('remove',{name,g})})
+ click('removeBook',async()=>{
+  const name=gradeBooks(g)[b-5].name
+  if(await gamePrompt('删除自建题库','确定删除「'+name+'」？此操作无法撤销。','删除')&&library?.g===g&&library.b===b&&gradeBooks(g)[b-5]?.name===name)submitBook('remove',{name,g})
+ })
  click('createBook',()=>{
   const form=document.createElement('div');form.className='builder'
   form.innerHTML='<h3>新建 · '+grades[g]+'</h3><input id="bookTitle" maxlength="16" placeholder="题库名称"><p>每行一道，用竖线分隔。题目最多 26 字，答案为数字，提示和难度可省略。</p><textarea id="bookLines" rows="6" placeholder="7 × 8 | 56 | 想乘法口诀 | 基础&#10;48 ÷ 6 | 8 | 用乘法验算 | 进阶"></textarea><p id="problem"></p>'+ui('abortBook','取消')+ui('storeBook','保存题库')

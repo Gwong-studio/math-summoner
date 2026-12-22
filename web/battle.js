@@ -116,7 +116,7 @@ function star(x,y,r,n,c){
  ctx.closePath();ctx.fillStyle=c;ctx.fill()
 }
 function fort(p,i,t){
- let x=i?1448:152,stage=p.hp<=0?3:p.hp<=14.4?2:p.hp<=33.6?1:0
+ let x=i?1448:152,stage=p.hp<=0?3:p.hp<=castleMax()*.3?2:p.hp<=castleMax()*.7?1:0
  if(stage){
   let side=$('castle'+i),v=stage===3?'ruins':'damage'
   if(side.dataset.stage!==String(stage)){
@@ -150,21 +150,68 @@ function fort(p,i,t){
  }
 }
 const head=(i,x)=>i?1290-490*2*x:310+490*2*x
-// One scalable shell for both the arena and the hatching close-up.
-const eggs=colors.map((light,i)=>{
- const img=new Image(),dark=inks[i],mid=i?'#ff7418':'#099fea'
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">'+
- '<defs><radialGradient id="shell" cx=".32" cy=".26" r=".79"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fff6d8"/><stop offset=".84" stop-color="#edc48f"/><stop offset="1" stop-color="#ab6144"/></radialGradient>'+
- '<radialGradient id="gem" cx=".35" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".25" stop-color="'+light+'"/><stop offset=".68" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>'+
- '<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffcc7"/><stop offset=".42" stop-color="#ffbb33"/><stop offset=".7" stop-color="#bd600d"/><stop offset="1" stop-color="#ffde62"/></linearGradient></defs>'+
- '<path d="M100 12C67 12 35 76 35 120C35 205 165 205 165 120C165 76 133 12 100 12Z" fill="url(#shell)" stroke="#783e26" stroke-width="4"/>'+
- '<g fill="url(#gem)"><ellipse cx="75" cy="61" rx="13" ry="18" transform="rotate(31 75 61)"/><circle cx="106" cy="35" r="8"/><ellipse cx="135" cy="73" rx="10" ry="16" transform="rotate(-23 135 73)"/><circle cx="101" cy="80" r="6"/><circle cx="54" cy="94" r="5"/>'+
- '<path d="M36 114Q66 139 100 125Q134 139 164 114C175 201 25 201 36 114Z" stroke="#853e11" stroke-width="3"/></g>'+
- [0,1].map(k=>'<g transform="'+(k?'translate(200 0) scale(-1 1)':'')+'"><path d="M94 126Q50 114 10 82Q9 104 29 118L17 116Q24 134 43 139L32 140Q45 159 82 151Z" fill="url(#gold)" stroke="#8d471a" stroke-width="3"/><path d="M20 98Q41 114 78 127Q43 124 20 98M33 125L75 136Q45 136 33 125M49 143L76 142Q62 150 49 143" fill="#fffad6"/></g>').join('')+
- '<path d="M100 96L130 130L100 168L70 130Z" fill="url(#gold)" stroke="#883c14" stroke-width="3"/><path d="M100 107L119 130L100 155L81 130Z" fill="url(#gem)" stroke="#fff6ab" stroke-width="2"/><path d="M100 109L99 131L83 130Z" fill="white" opacity=".66"/><ellipse cx="71" cy="55" rx="4" ry="9" transform="rotate(34 71 55)" fill="white"/></svg>'
+// Shell palette, crest silhouette and inlay follow the pet ID, never the side.
+const shellDesigns=[
+ ['56dbbd','124b60',0,'M-32 16L-12-18 0-3 11-24 33 16Z'],
+ ['ff9140','9c1832',1,'M0 26Q-35 21-17-12L-11 1Q0-9-2-29Q30-7 16 15Q11 24 0 26Z'],
+ ['ffdb47','513069',2,'M0-28L23-14V14L0 28-23 14V-14Z M0-12L10-6V6L0 12-10 6V-6Z'],
+ ['71edff','174baf',3,'M0-28L24-18 21 6Q17 20 0 29Q-17 20-21 6L-24-18Z M0-17V16L12 3V-10Z'],
+ ['b6ec64','17674a',4,'M-22 19Q-32-15 23-26Q32 25-15 22L10-10Z'],
+ ['ffad47','952b1b',0,'M-30 22L-8-21H9L30 22Z M-15 12L-5-2 3 5 10-4 17 12Z'],
+ ['aceffc','394895',2,'M-30-10Q-10-31 0-11Q12-31 30-10L14 14 0 24-14 14Z M-19-6L-5-2-11 5Z M19-6L5-2 11 5Z'],
+ ['e387b5','571953',1,'M-31-22L-6 2-10 20-26 4Z M-10-26L6-3 2 23-6-1Z M11-21L27-5 13 21 16 0Z'],
+ ['dd9dff','55289b',1,'M0-29L8-9 29-8 13 6 18 27 0 15-18 27-13 6-29-8-8-9Z'],
+ ['ff6040','672148',3,'M-28 20L-24-14-11-4 0-27 11-4 24-14 28 20Z M0-9L-8 9H8Z'],
+ ['ffd543','9c480c',1,'M-3-28H21L4-6H22L-13 30-6 6H-23Z'],
+ ['9ce592','1a514b',0,'M0 2Q-27-4-20 19L0 24 20 19Q27-4 0 2M-26-16a7 7 0 1 0 1 0M-7-27a7 7 0 1 0 1 0M13-27a7 7 0 1 0 1 0M29-15a7 7 0 1 0 1 0'],
+ ['54c7ff','133a86',5,'M-31 14Q-8-22 20-24Q7-8 23 9L31 16Q14 8 0 18Q-11 26-31 14Z'],
+ ['ffbada','703aa1',4,'M14-25A26 26 0 1 0 23 15Q-13 20 14-25Z'],
+ ['ffb43a','b42342',2,'M0 27L-28-17-8-5 0-27 8-5 28-17Z'],
+ ['ffa355','584372',0,'M-30-21L-17-8-6-24-2-5-12 12-26 8Z M30-21L17-8 6-24 2-5 12 12 26 8Z M-12 18H12L0 28Z'],
+ ['ffe054','b34917',4,'M0-10C-24-38-33-3-12 1C-33 21-5 36 0 13C9 37 35 16 12 0C35-13 14-35 0-10Z'],
+ ['ff8794','742054',3,'M-20-18H20L28 1 17 17H-17L-28 1Z M-9-26H9V-20H-9Z M-4 19H4V29H-4Z'],
+ ['cabfff','385487',0,'M-29-7Q-32 23-6 18L-14-2Z M29-7Q32 23 6 18L14-2Z M-9-22H9V16Q6 32-13 21L0 17Z'],
+ ['acf863','1c6745',1,'M-27 20L-21-26-8 0 17 20-2 17-15 8Z M27-22L21 5 11 12 3 4Z'],
+ ['a88dfb','331e6d',5,'M-5-10A10 10 0 1 1 5-10V-3H17V5H5V17L25 7 23 19 0 29-23 19-25 7-5 17V5H-17V-3H-5Z'],
+ ['52f1cd','284093',2,'M0 29Q-43-12 0-28Q43-12 0 29Z M0 5A10 10 0 1 0 0-15A10 10 0 1 0 0 5'],
+ ['ffc560','633278',3,'M-24 20C-32-30 23-43 21-7L29-1 11 11 6-9 13-7Q4-22-9 0L-5 20Z'],
+ ['91caff','50389d',2,'M-22 6Q-35-10-15-14Q0-38 14-13Q33-12 22 6H5L-13 29-9 6Z'],
+ ['ff886f','80385f',4,'M-30 4Q-28-24 0-24Q28-24 30 4Z M-8 8H8L14 24H-14Z M-5-10a5 5 0 1 0 1 0'],
+ ['ff7332','502137',0,'M-25-17L-3-26-8-5 3 1-12 21-27 9Z M6-23L25-12 20 18-2 25 13 0 0-7Z'],
+ ['95deff','243f77',3,'M0-29L10 6 29-10 19 19 0 26-19 19-29-10-10 6Z'],
+ ['afeaff','2857a4',1,'M0-31L10-16 6 7H20V14H5V26H-5V14H-20V7H-6L-10-16Z'],
+ ['899dff','2c236a',5,'M0 26Q0 8-23 5L-30-19Q-8-16 0-3Q8-16 30-19L23 5Q0 8 0 26Z'],
+ ['89fff7','38359f',3,'M-27-8L0-29 25-12 8-10 18 5-10 29-2 8-20 6 1-9Z']
+]
+const eggCache=[]
+function petEgg(id,i){
+ if(eggCache[i]?.id===id)return eggCache[i].img
+ const [a,b,crest,mark]=shellDesigns[id],img=new Image()
+ const accent='#'+a,ink='#'+b
+ const fins=[
+ 'M56 110Q8 87 13 115Q16 150 58 150Z',
+ 'M51 135C17 129 11 95 26 72Q33 61 36 75Q41 93 65 104Z',
+ 'M56 145Q17 147 14 128Q12 118 25 120Q5 105 12 88Q15 80 29 89L65 115Z',
+ 'M55 128Q10 108 21 57Q26 40 34 56Q43 76 70 84Z',
+ 'M58 145Q14 135 17 91Q18 76 34 84Q61 98 65 123Z',
+ 'M53 144Q38 122 17 131Q6 135 11 119Q19 94 55 96Z'
+ ]
+ const shell='M100 17C57 17 30 78 30 114C30 159 61 184 100 184C139 184 170 159 170 114C170 78 143 17 100 17Z'
+ const sides=[0,1].map(k=>'<g transform="'+(k?'translate(200 0) scale(-1 1)':'')+'"><path d="'+fins[crest]+'" fill="url(#paint)" stroke="'+ink+'" stroke-width="4"/><path d="'+fins[crest]+'" fill="none" stroke="url(#gold)" stroke-width="5" transform="translate(10 24) scale(.8)"/></g>').join('')
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 200 200">'+
+ '<defs><radialGradient id="paint" cx=".34" cy=".26" r=".78"><stop stop-color="white"/><stop offset=".42" stop-color="'+accent+'"/><stop offset="1" stop-color="'+ink+'"/></radialGradient>'+
+ '<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffbd1"/><stop offset=".49" stop-color="#ffdc63"/><stop offset=".76" stop-color="#f09120"/><stop offset="1" stop-color="#fff09c"/></linearGradient>'+
+ '<clipPath id="inside"><path d="'+shell+'"/></clipPath></defs>'+sides+
+ '<path d="'+shell+'" fill="url(#paint)" stroke="'+ink+'" stroke-width="5"/>'+
+ '<g clip-path="url(#inside)"><path d="M29 62Q100 126 171 62M23 112Q100 186 177 112" fill="none" stroke="'+ink+'" stroke-opacity=".38" stroke-width="14"/>'+
+ '<path d="M20 123Q100 190 180 123V200H20Z" fill="'+inks[i]+'" stroke="url(#gold)" stroke-width="6"/></g>'+
+ '<path d="'+mark+'" transform="translate(100 85)" fill-rule="evenodd" fill="url(#gold)" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/>'+
+ '<ellipse cx="72" cy="44" rx="7" ry="15" transform="rotate(40 72 44)" fill="white" opacity=".79"/>'+
+ '<path d="M95 130Q100 125 105 130L117 142Q122 147 117 153L105 166Q100 172 95 166L83 153Q78 147 83 142Z" fill="'+colors[i]+'" stroke="url(#gold)" stroke-width="6"/><path d="M99 133Q88 138 87 147H99Z" fill="white"/></svg>'
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ eggCache[i]={id,img}
  return img
-})
+}
 // Keep formation interpolation out of the simulation and controller snapshots.
 // Reserve the foreground for escorts without changing combat reach or tower aggro.
 // The simulation resolves knockback instantly. Ease only the rendered displacement.
@@ -195,6 +242,16 @@ function meleeStride(p,i,at,gate){
  const target=restingTipGap[other.pet]?.[level(other)]||0
  return clamp(meeting?distance*.5-7:distance-14+target,0,251)+bias
 }
+// Advance remains set while waiting for an answer. Animate steps only
+// while the pet is actually moving, allowing for the 50 ms simulation tick.
+const strides=new WeakMap()
+function isWalking(p,t){
+ let step=strides.get(p)
+ if(!step){step={x:p.x,until:0};strides.set(p,step)}
+ if(p.x>step.x)step.until=t+75
+ step.x=p.x
+ return p.advance&&t<step.until
+}
 function actor(p,i,t){
  let d=i?-1:1,x=head(i,p.x),n=level(p),j=p.pet*3+n
  const flies=airborne(p.pet)&&(p.pet!==29||n>0)
@@ -205,12 +262,12 @@ function actor(p,i,t){
   disk(ex,floor+3,68,'#251d4066',10)
   ctx.save();ctx.translate(ex,floor-74);ctx.rotate(Math.sin(t/240)*.075)
   halo(0,0,118,colors[i])
-  if(eggs[i].naturalWidth)ctx.drawImage(eggs[i],-90,-90,180,180)
+  const shell=petEgg(p.pet,i);if(shell.naturalWidth)ctx.drawImage(shell,-90,-90,180,180)
   for(let k=0;k<5;k++)star((k%2?-1:1)*(58+13*Math.cos(k)),40-(t/13+k*39)%135,5+3*Math.sin(t/220+k),4,'#fff6b2')
   ctx.restore()
   return
  }
- let down=p.sleep>0,walking=p.advance&&p.x<.99&&(!alive(S.p[1-i])||S.p[1-i].x+p.x<.97-petReach(p.pet))
+ let down=p.sleep>0,walking=isWalking(p,t)&&p.x<.99&&(!alive(S.p[1-i])||S.p[1-i].x+p.x<.97-petReach(p.pet))
  let hurt=p.hurt?(S.battle-p.hurt.at)/445:10
  let at=p.attack,age=at?S.battle-at.at:9999
  // Leave room for a full breath at the gate. Keep the feet and HUD together.
@@ -258,7 +315,7 @@ function actor(p,i,t){
   let f=t/83+i; if(flies)y-=Math.abs(Math.sin(f))*2;angle=Math.sin(f*2)*(flies?.019:.012)
   for(let k=0;k<3;k++)disk(mid-d*(w*.37+k*17),floor-k*4,9-k*2,'#ffe4b675')
  }else if(p.last&&p.last.ok&&S.time-p.last.at<700&&!p.advance){pose='joy';w*=.78}
- else if(!p.advance&&((t+600*i)%4200<1550||p.last&&!p.last.ok&&t-p.last.at<900))pose='guard'
+ else if(!p.advance&&p.last&&!p.last.ok&&t-p.last.at<900)pose='guard'
  else if(flies)y-=3+Math.sin(t/315+i)*3
  if(hurt>=0&&hurt<1&&!down){let bounce=Math.sin(hurt*Math.PI);mid-=d*(p.pet===18?6:28)*bounce;y-=bounce*(flies?18:11);angle-=bounce*.115}
  if(pose==='attack')w*=p.pet===0?.8:.94
@@ -482,9 +539,12 @@ let nextPaint=0
 function paint(now){
  requestAnimationFrame(paint)
  if(document.hidden||!ctx||S.phase==='lobby'||S.paused||S.phase==='over'&&now-endStamp>2300||now<nextPaint)return
- const interval=tvLite?(S.rules.short?1000/18:1000/24):S.rules.short?40:1000/30
+ const interval=tvLite?1000/24:1000/30
  nextPaint=Math.max(now-12,nextPaint)+interval
  lastFrame=now
+ // clearRect clears pixels only. A prior interrupted effect can leave the
+ // shared canvas translucent across fights, including both pets' health bars.
+ ctx.globalAlpha=1
  ctx.clearRect(0,0,1600,600)
  let elapsed=S.phase==='over'?now-endStamp:0
  let t=S.time+elapsed,delta=0
@@ -493,7 +553,7 @@ function paint(now){
   if(e.id>lastEvent){lastEvent=e.id;thud(e.kind==='slam'?1:e.kind==='special'?.75:.4)}
  }
  ctx.save()
- if(!S.rules.short&&S.phase!=='over')ctx.translate(delta,delta*.65)
+ if(S.phase!=='over')ctx.translate(delta,delta*.65)
  S.p.forEach((p,i)=>fort(p,i,t))
  if(S.phase==='over'){
   S.p.forEach((p,i)=>{
@@ -622,7 +682,7 @@ function prepareSheets(){
  }
  for(const name in art)if(name.startsWith('pet')&&!ids.includes(Number(name.slice(3))))delete art[name]
  if(!ids.includes(16))canopy=null
- for(const id of ids)summonSheet(id)
+ ids.forEach((id,i)=>{summonSheet(id);petEgg(id,i)})
  if(S.phase==='count')warmCombatArt(key)
 }
 // Decode only the two lineups during the existing countdown. Avoid a decode

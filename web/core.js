@@ -134,6 +134,8 @@ function make(g,style,prev,bank=0,deck={seen:new Set(),bag:[]}){
  q.choices=options(q)
  return q
 }
+const castleOptions=[0,24,36,48,72,96,144]
+const castleMax=()=>S.rules.castle||LIFE
 const LIFE=48, PET=[20,25,30],times=[0,5,10,15,20,30,45,60], rounds=[0,60,75,90,120]
 // Indexed by form (0 = level 1). Defense only applies to direct pet hits.
 const ATTACK=[5,6,7],ARMOR=[0,1,2],CHARGE=[6,8,10],ULT=[14,18,22]
@@ -144,7 +146,7 @@ function wallHit(rank,k,elapsed){
  const value=k.kind===2?8+2*rank:3+rank+k.power*.4
  return value*(elapsed>=45000?1.45:1)
 }
-const defaults={parent:0,rate:80,seconds:0,round:0,indicator:true,short:false,sound:true,music:true,retry:true}
+const defaults={castle:0,parent:0,rate:80,seconds:0,round:0,indicator:true,sound:true,music:true,retry:true}
 let settings={...defaults}
 function player(i){return {g:0,style:0,bank:0,pet:i,ready:false,energy:0,hp:LIFE,form:-1,combo:0,count:0,right:0,wrong:[],last:null,hit:0,waiting:false,
  life:0,rage:0,advance:false,x:0,sleep:0,reload:0,skill:0,ward:0,reserve:0,tide:0,shell:0,barrier:0,feather:0,counter:0,save:true,attack:null,hurt:null,retreat:0,launch:0,pending:false,damage:0}}
@@ -156,7 +158,7 @@ const gain=(T,t)=>Math.min(T*1.6+.5,.16*(T===8?Math.max(8,t):T)+.84*t+.4,1.25*t+
 
 const chapters=['晨光石桥','萤火森林','潮汐海港','冰晶峡谷','赤焰矿场','雷鸣高地','流沙遗迹','云端列岛','星落荒原','月影之城','极光之门','王冠之巅']
 const role=['冲锋兵','远程兵','飞行兵','盾卫兵','治愈兵','重炮兵','疾风兵','狂战兵','星术兵','龙骑兵','雷牙兵','拳师','潮汐兵','月弓手','凤凰兵']
-const traits=['复苏修城 0.45，溢出转盾','强化命中灼城 0.35 点','出击前移 20%，首召 +11 怒气','减伤 8%，蓄力反击','三连对修城 0.8，溢出转盾','攻城伤害 +18%','行军速度 +42%','血越少对宠增伤越高，最高 30%','答题怒气 +8%，可存 14 怒','大招 +25%，溢伤 20% 穿城','连对时蓄力 +35%','每 3 击重拳追加 2 点','击退 +75%，强化冲城 0.2 点','答对额外扣城 0.25 点','复苏 +6 怒，可存 12 怒']
+const traits=['复苏修城 0.45，溢出转盾','强化命中灼城 0.35 点','出击前移 20%，首召 +11 怒气','减伤 6.5%，蓄力反击','三连对修城 0.8，溢出转盾','攻城伤害 +18%','行军速度 +26%','血越少对宠增伤越高，最高 30%','答题怒气 +8%，可存 14 怒','大招 +25%，溢伤 20% 穿城','连对蓄力 +10%，每三连对扣城 0.35','每 3 击重拳追加 2 点','击退 +75%，强化冲城 0.2 点','答对额外扣城 0.25 点','复苏 +6 怒，可存 12 怒']
 const unlock=[0,0,0,3,10,25,45,70,100,120,6,18,35,55,85]
 beasts.push(['礁甲龟','铁壁龟','玄冰龙龟'],['芽角鹿','青藤鹿','森灵圣鹿'],['火星熊','熔炉熊','火山炮熊'],['云羽鸮','风刃鸮','飓风神鸮'],['月牙狼','赤瞳狼','血月狼王'],['星尘猫','幻星猫','星河灵猫'])
 beasts.push(['炭火幼龙','熔翼飞龙','赤焰龙皇'],['小雷虎','闪电虎','雷牙虎王'],['竹团子','青竹侠','玉拳宗师'],['水泡鲨','破浪鲨','海啸鲨王'],['月芽兔','逐星兔','月弓灵兔'],['小火羽','丹霞鸟','金羽凤凰'])
@@ -173,33 +175,85 @@ const expansion=[[4,"机关师","发条蟹 铜钳蟹 蒸汽钻王","钳击 齿�
  [80,"熔岩卫","熔石仔 熔拳怪 熔岩泰坦","碎石 岩拳 熔核爆裂","受伤怒气 +50%"],
  [90,"破阵兵","小角盾 钢角兽 雷霆三角龙","角撞 铁角突进 破阵冲锋","每次进化后首击伤害 +30%"],
  [95,"剑灵","短剑灵 青锋剑 天罡剑灵","飞剑 破空斩 万剑归宗","每两次强化攻击返还 75% 蓄力"],
- [105,"星海使","小水鲸 逐星鲸 星海巨鲸","水柱 星潮 银河倒悬","城堡濒危护盾延长 2 秒"],
+ [105,"星海使","小水鲸 逐星鲸 星海巨鲸","水柱 星潮 银河倒悬","进化修城 0.85，濒危盾延长 2 秒"],
  [110,"御雷龙","云角龙 苍霆龙 九霄雷龙","惊雷 闪电龙爪 九霄雷劫","每 4 次答对雷击战宠 4 点、城堡 0.75 点"]]
 for(const [stage,kind,names,skills,trait] of expansion){
  unlock.push(stage);role.push(kind);beasts.push(names.split(' '));traits.push(trait)
 }
 const roster=role.map((_,i)=>i).sort((a,b)=>unlock[a]-unlock[b])
+// Hundredths of a castle point per correct answer, indexed by permanent pet ID.
+// Each energy band has mixed, basic and advanced rows. With both timers on,
+// combat continues through long pauses, changing how many pet attacks land.
+const duelChip=[
+ // Grades 1–2, mixed
+ {standard:[-4,6,-1,-5,-11,5,4,1,5,-7,3,4,-1,3,-15,-8,9,-10,3,1,-2,15,-3,3,12,-8,6,3,12,-3],
+  both:    [-2,6,-1,-5,-9,5,4,1,5,-7,3,4,3,3,-15,-8,12,-12,3,1,-2,13,-3,1,10,-8,6,3,9,-3]},
+ // Grades 1–2, basic
+ {standard:[-2,-1,-2,7,-8,6,-1,2,2,-8,9,2,-4,2,-13,-15,8,-5,5,9,-8,10,1,12,5,-7,12,1,5,-7],
+  both:    [-2,-1,-5,7,-8,5,-1,2,2,-8,9,-1,-4,2,-13,-15,8,-5,5,9,-5,10,1,15,5,-7,12,-2,5,-7]},
+ // Grades 1–2, advanced
+ {standard:[0,8,7,-6,-6,8,2,0,0,-9,0,4,1,6,-8,-7,8,-10,5,11,-7,4,-4,3,9,-4,-2,5,1,-6],
+  both:    [4,6,7,-6,-3,0,8,3,-5,-4,4,4,3,-1,-10,-7,8,-15,5,11,-1,-1,-1,3,9,-4,-2,0,-3,1]},
+ // Grades 3–7, mixed
+ {standard:[0,3,10,1,-6,5,4,1,-1,-18,4,5,2,2,-2,0,8,-2,10,6,-1,-12,2,-3,1,8,-3,15,-14,-9],
+  both:    [0,0,10,1,0,5,4,1,-1,-12,4,5,6,-2,-2,0,8,-2,6,6,-4,-12,2,-9,1,8,0,11,-19,-9]},
+ // Grades 3–7, basic
+ {standard:[7,-7,-14,11,6,-14,19,5,-12,-8,16,18,12,-17,-2,5,5,-16,17,15,-4,-14,18,-13,0,4,9,-8,-17,6],
+  both:    [7,-7,-12,9,6,-17,19,5,-10,-3,16,11,12,-20,-5,5,2,-10,20,15,2,-16,17,-13,0,0,7,-13,-20,6]},
+ // Grades 3–7, advanced
+ {standard:[-16,23,8,1,-16,23,-2,-7,-8,-29,-2,0,-9,29,-3,-13,17,-13,-2,17,-13,-2,-11,24,17,16,-12,51,-18,-21],
+  both:    [0,14,9,1,-7,14,5,6,-24,-24,4,10,2,14,-3,-1,8,-22,-3,17,-4,-19,0,1,3,13,2,33,-35,-9]},
+]
+function duelAdjustment(p,rules){
+ const profile=duelChip[(p.g<2?0:3)+p.style]
+ const values=rules.seconds&&rules.round?profile.both:profile.standard
+ return values[p.pet]/100
+}
 const titles=['启程','守住石桥','巨兽来袭','抢答冲刺','先锋试炼','城门交锋','精锐突袭','抢答冲刺','最后防线','首领战']
 const missions=Array.from({length:chapters.length*10},(_,i)=>'第 '+(i+1)+' 关 · '+(i?titles[i%10]:'敲开蛋壳'))
 const rates=[10,20,30,40,50,60,70,80,90,95]
-function mission(i){
+// Level, correct %, advanced %, milliseconds per unit of question time.
+const journeyCurve=[
+ [1,45,0,2100],[10,55,10,1940],[30,62,25,1760],[50,70,40,1570],
+ [80,78,60,1360],[100,85,75,1210],[120,92,90,1050]
+]
+function journeyBalance(i){
+ const level=i+1,k=journeyCurve.findIndex(row=>row[0]>=level)
+ const a=journeyCurve[Math.max(0,k-1)],b=journeyCurve[k]
+ const at=j=>a[j]+(b[j]-a[j])*(level-a[0])/(b[0]-a[0]||1)
+ return {miss:1-at(1)/100,advanced:at(2),pace:Math.round(at(3))}
+}
+function mission(i,unlimited=false){
  const ch=Math.floor(i/10),slot=i%10,boss=slot===9
- const race=slot===3||slot===7?5+Math.floor(ch/2)+(slot===7?2:0):0
+ const extra=unlimited?Math.min(Math.floor(ch/3),slot===3?2:1):0
+ const race=slot===3||slot===7?5+Math.floor(ch/2)+(slot===7?2:0)+extra:0
+ // The final dragon already has a strong kit at 92% accuracy.
+ const rageBonus=boss&&!(unlimited&&i===missions.length-1)
  const pool=roster.filter(j=>unlock[j]<=i)
  const pet=boss?[4,18,19,20,21,22,23,25,26,27,29,9][ch]:pool[(ch*3+slot)%pool.length]
- const bonus={2:'双方战宠生命 +20%',4:'每三连对额外扣城 3 点',5:'双方城堡从 32 点起步',6:'双方答题怒气翻倍',8:'双方失去濒危护盾'}[slot]
- return {pet,race,boss,slot,goal:bonus||(!i?'答对 3 题':race?'率先答对 '+race+' 题或破城':boss?'击败首领 · 敌方怒气 +10%':'攻破敌方城堡'),
- pace:2050-ch*55-Math.min(slot,7)*18,miss:.46-ch*.014-Math.min(slot,7)*.006}
+ const bonus={2:'双方战宠生命 +20%',4:'每连对 3 题，敌方城堡减 3 点耐久',5:'双方城堡初始耐久为 32',6:'双方答题怒气翻倍',8:'双方失去濒危护盾'}[slot]
+ const bossGoal=rageBonus?'击败首领 · 敌方怒气 +10%':'击败首领'
+ return {pet,race,boss,rageBonus,slot,goal:bonus||(!i?'答对 3 题':race?'先答对 '+race+' 题或攻破城堡':boss?bossGoal:'攻破敌方城堡'),
+ ...(unlimited?journeyBalance(i):{pace:2050-ch*55-Math.min(slot,7)*18,miss:.46-ch*.014-Math.min(slot,7)*.006})}
+}
+// Lobby previews (including phone snapshots) and actual play share the same rules.
+function soloMission(s){
+ const m=mission(s.stage,!s.challenge&&!s.rules.seconds&&!s.rules.round)
+ if(m.slot===5&&s.rules.castle)m.goal='双方城堡初始耐久为 '+s.rules.castle
+ return m
 }
 let cleared=0,saveFailed=false
 try{
  const n=Number(localStorage.getItem('summonerJourney1'))
  if(Number.isInteger(n)&&n>=0&&n<=missions.length)cleared=n
 }catch{saveFailed=true}
+const petIds=level=>roster.filter(j=>unlock[j]<=level)
+const ownedBy=()=>petIds(cleared)
 const frontier=()=>Math.min(missions.length-1,cleared)
 function selectStage(i){
  if(S.phase!=='lobby'||!S.solo||!Number.isInteger(i)||i<0||i>frontier())return
- S.stage=i
+ if(S.stage!==i)S.losses=0
+ S.challenge=null;S.stage=i
 }
 // Progress is monotonic. The check digits catch typing mistakes, not cheating.
 const progressCode=n=>'MS'+String(n).padStart(3,'0')+'-'+String((n*37+13)%97).padStart(2,'0')
@@ -219,8 +273,8 @@ function keepProgress(n){
  }catch{saveFailed=true}
 }
 function award(){
- if(!S.solo||S.winner!==0||S.stage!==cleared)return
- S.reward=unlock.indexOf(cleared+1)
+ if(S.challenge||!S.solo||S.winner!==0||S.stage!==cleared)return
+ S.reward=unlock.findIndex(level=>level===cleared+1)
  keepProgress(cleared+1)
 }
 
@@ -232,7 +286,8 @@ let S,serial=0
 function reset(keep=false){
  let old=S
  S={phase:'lobby',time:0,p:[player(0),player(1)],solo:false,stage:0,winner:-1,paused:false,msg:'',battle:0,awake:0,events:[],scene:0,rules:{...settings},panel:false}
- if(keep&&old){S.solo=old.solo;S.stage=old.stage;if(old.solo&&old.winner===0&&old.phase==='over')S.stage=Math.min(frontier(),S.stage+1);S.p.forEach((p,i)=>{for(let k of ['g','style','bank','pet'])p[k]=i&&k==='pet'&&old.partner!==undefined?old.partner:old.p[i][k]})}
+ S.losses=keep&&old?old.losses:0
+ if(keep&&old){S.solo=old.solo;S.stage=old.stage;if(old.solo&&!old.challenge&&old.winner===0&&old.phase==='over')S.stage=Math.min(frontier(),S.stage+1);S.p.forEach((p,i)=>{for(let k of ['g','style','bank','pet'])p[k]=i&&k==='pet'&&old.partner!==undefined?old.partner:!i&&k==='pet'&&old.originalPet!==undefined?old.originalPet:old.p[i][k]})}
 }
 reset()
 const tutorial=()=>S.solo&&S.stage===0
@@ -247,6 +302,45 @@ function deckFor(i){
  if(!S.decks)S.decks=[]
  return S.decks[slot]||(S.decks[slot]={bag:[],seen:new Set(),queue:[],turn:0})
 }
+const challengeNames={daily:'每日挑战',endless:'无尽模式',random:'随机战宠',review:'错题专项'}
+// Only the host keeps missed questions, across reloads.
+let mistakes=[]
+const familyReviewKey='summonerFamilyReview1'
+function cleanReviews(rows){
+ const list=[]
+ if(!Array.isArray(rows))return list
+ for(const q of rows.slice(-30)){
+  if(!q||typeof q.text!=='string'||!q.text||q.text.length>100||!Number.isFinite(q.v)||!Array.isArray(q.choices)||q.choices.length!==4||!q.choices.every(Number.isFinite)||!q.choices.includes(q.v))continue
+  const {text,v,choices}=q
+  list.push({text,v,custom:!!q.custom,choices:[...choices],h:typeof q.h==='string'?q.h.slice(0,140):'',t:[3,4,5,8].includes(q.t)?q.t:3,
+   step:Number.isFinite(q.step)&&q.step>0?q.step:1,max:Number.isFinite(q.max)?q.max:null,negative:!!q.negative,retry:0})
+ }
+ return list
+}
+try{mistakes=cleanReviews(JSON.parse(localStorage.getItem(familyReviewKey)))}catch{}
+function reviewPool(){return mistakes}
+function rememberMistake(q,ok){
+ const pool=mistakes.filter(x=>x.text!==q.text)
+ if(ok&&pool.length===mistakes.length)return
+ if(!ok)pool.push(q)
+ mistakes=cleanReviews(pool)
+ try{localStorage.setItem(familyReviewKey,JSON.stringify(mistakes))}catch{saveFailed=true}
+}
+function chooseChallenge(kind,wave=1){
+ if(S.phase!=='lobby'||!S.solo||S.p[0].ready||(kind!=='review'&&cleared<missions.length)||!Object.prototype.hasOwnProperty.call(challengeNames,kind))return
+ if(kind==='review'&&!reviewPool().length)return
+ const now=new Date()
+ const day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
+ S.challenge=kind;S.wave=wave
+ S.stage=kind==='review'?frontier():kind==='daily'?1+day%(missions.length-1):kind==='endless'?Math.min(19+5*(wave-1),frontier()):rand(1,frontier())
+}
+function continueSolo(){
+ const {challenge,wave,winner}=S
+ reset(true)
+ if(challenge)chooseChallenge(challenge,challenge==='endless'&&winner===0?wave+1:1)
+ if(challenge&&!S.challenge)return
+ S.p[0].ready=true
+}
 function nextQuestion(i){
  const d=deckFor(i),p=S.p[i]
  d.turn++
@@ -254,12 +348,17 @@ function nextQuestion(i){
   let q=d.queue.shift().q
   return {...q,retry:(q.retry||0)+1,choices:options(q,q.choices)}
  }
+ if(i===0&&S.review?.length){
+  const q=S.review.shift()
+  return {...q,choices:shuffled(q.choices)}
+ }
  return typeof fromBook==='function'?fromBook(p,d):make(p.g,p.style,p.q&&p.q.text,p.bank,d)
 }
 function record(i,q,k,ok){
+ if(!i)rememberMistake(q,ok)
  const p=S.p[i],w=p.wrong.find(w=>w.text===q.text)
  if(ok){if(w)w.fixed=true;return}
- const entry=w||{text:q.text,v:q.v,h:q.h,misses:0}
+ const entry=w||{custom:q.custom,text:q.text,v:q.v,h:q.h,misses:0}
  entry.misses++;entry.fixed=false;entry.chosen=k<0?'跳过':q.choices[k]
  if(!w)p.wrong.push(entry)
  if(!S.rules.retry||q.retry>=2||S.solo&&i)return
@@ -275,12 +374,26 @@ function deal(i,same){
  p.q={...q,id:++serial,start:S.time};p.waiting=false;p.last=null
 }
 function begin(){
+ S.roundId=Date.now().toString(36)+'-'+(++serial)
+ if(!S.solo)S.challenge=null
+ if(S.challenge==='review'&&reviewPool().length)S.review=shuffled(reviewPool())
+ if(S.challenge==='random'){
+  S.originalPet=S.p[0].pet
+  S.p[0].pet=pick(ownedBy(0).filter(id=>id!==S.originalPet))
+ }
  for(const p of S.p)if(p.bank>4&&p.style&&!rowsFor(p.g,p.bank).some(r=>r[3]===p.style))p.style=0
  const {g,bank,style}=S.p[0]
  Object.assign(S.p[1],{g,bank,style})
+ S.p.forEach(p=>p.hp=castleMax())
+ if(!S.solo)S.losses=0
  if(S.solo){
-  S.opponent=mission(S.stage)
-  if(S.opponent.slot===5)S.p.forEach(p=>p.hp=32)
+  S.opponent=soloMission(S)
+  if(S.opponent.advanced===undefined)S.losses=0
+  if(S.losses>=3){
+   S.opponent.pace+=150
+   S.opponent.miss+=.06
+  }
+  if(S.opponent.slot===5&&!S.rules.castle)S.p.forEach(p=>p.hp=32)
   if(S.opponent.slot===8)S.p.forEach(p=>p.save=false)
   S.partner=S.p[1].pet
   S.p[1].pet=S.opponent.pet
@@ -322,7 +435,7 @@ function addRage(i,n,extra=0){
 }
 function repair(i,n,pet=false){
  const p=S.p[i],key=pet?'life':'hp',shield=pet?'shell':'barrier'
- const max=pet?petLife(p.form):LIFE,cap=pet?3:1.5
+ const max=pet?petLife(p.form):castleMax(),cap=pet?3:1.5
  if(!p[key])return
  const heal=Math.min(max-p[key],n),stored=Math.min(cap-p[shield],n-heal)
  p[key]=roundNum(p[key]+heal)
@@ -349,7 +462,7 @@ function castle(i,n){
  const previous=p.hp
  p.hp=Math.max(0,roundNum(p.hp-n))
  emit(i,'wall','−'+roundNum(previous-p.hp),0)
- if(p.hp>0&&p.hp<=LIFE*.3&&p.save){
+ if(p.hp>0&&p.hp<=castleMax()*.3&&p.save){
   if(p.pet===28)benefit(p,2000)
   p.ward=S.time+(p.pet===28?4250:2250);p.save=false;addRage(i,25);emit(i,'guard','最后防线',0)
  }
@@ -372,16 +485,18 @@ function strike(i,v,bonus=0){
   emit(i,'bolt',p.pet===29?'九霄雷劫':'连对落雷',1-o.x)
  }
  if(p.pet===4&&p.combo>0&&p.combo%3===0)repair(i,.8)
- const rage=v*(specialStage(6)?2:1)*(i&&S.solo&&S.opponent.boss?1.10:1)*(p.combo>=3?5.9:5.5)
+ const rage=v*(specialStage(6)?2:1)*(i&&S.solo&&S.opponent.rageBonus?1.10:1)*(p.combo>=3?5.9:5.5)
  addRage(i,rage,p.pet===8?rage*.08:0)
  // Every correct answer chips the other wall. Bank the active skill while marching.
+ if(p.pet===10&&p.combo>0&&p.combo%3===0)bonus+=.35
  if(specialStage(4)&&p.combo%3===0)bonus+=3
  if(!tutorial()){
-  const base=roundNum(v*.38+bonus),landed=castle(1-i,roundNum(base+(p.pet===13?.25:0)))
+  const adjustment=S.sync?duelAdjustment(p,S.rules)*multiplier(i):0
+  const base=roundNum(v*.38+bonus+adjustment),landed=castle(1-i,roundNum(base+(p.pet===13?.25:0)))
   if(p.pet===13)benefit(p,.25,landed-base)
  }
- if(p.pet===10&&p.combo>1)benefit(p,v*.56)
- p.skill=roundNum(p.skill+v*1.6*(p.pet===10&&p.combo>1?1.35:1))
+ if(p.pet===10&&p.combo>1)benefit(p,v*.16)
+ p.skill=roundNum(p.skill+v*1.6*(p.pet===10&&p.combo>1?1.10:1))
 
  if(p.combo>1)emit(i,'cheer',p.combo+' 连对！')
 }
@@ -403,7 +518,7 @@ function evolve(dt){
    S.p.forEach((p,i)=>{if(p.pending&&alive(p))forms[i]=p.form})
    if(forms.every(n=>n<0))return false
   }
-  S.film={id:++serial,forms,ult,hits:S.p.map(p=>p.hit),elapsed:0,duration:S.rules.short?850:ult?1720:forms.includes(2)?1930:1650}
+  S.film={id:++serial,forms,ult,hits:S.p.map(p=>p.hit),elapsed:0,duration:ult?1720:forms.includes(2)?1930:1650}
  }
  let f=S.film;f.elapsed+=dt
  if(f.elapsed>=f.duration){
@@ -422,6 +537,7 @@ function evolve(dt){
     p.life=Math.min(petLife(n),p.life+petLife(n)-(n?petLife(n-1):0)+3)
     if(p.pet===2&&!n){p.x=.2;addRage(i,0,11)}
     if(p.pet===21&&n>0){p.feather=2;benefit(p,2,0);emit(i,'perk','羽盾就绪',0)}
+    if(p.pet===28&&n>0)repair(i,.85)
     if(p.pet===26)p.chargeHit=true
     p.form=n;p.evolvedAt=f.hits[i]
     if(!tutorial())p.advance=true
@@ -437,7 +553,7 @@ function hurt(i,amount,force){
  let p=S.p[i]
  if(!alive(p))return
  const raw=amount
- amount=roundNum(amount*(p.pet===3?.92:p.pet===18&&force>0?.95:1))
+ amount=roundNum(amount*(p.pet===3?.935:p.pet===18&&force>0?.95:1))
  if((p.pet===3||p.pet===18&&force>0)&&raw>amount){
   benefit(p,raw-amount,Math.min(raw,p.life+p.shell)-Math.min(amount,p.life+p.shell))
   if(p.pet===3)p.counter=Math.min(1.5,p.counter+(raw-amount)*.5)
@@ -490,8 +606,8 @@ function war(dt){
   let o=S.p[1-i],cap=alive(o)?1-(i?startX:o.x):1
   const reach=alive(o)?petReach(p.pet):0,stop=Math.max(0,cap-reach)
   if(p.advance&&p.x<stop){
-   if(S.observe&&p.pet===6&&p.x+speed<cap)benefit(p,speed*.42,cap-p.x-speed)
-   p.x=Math.min(stop,p.x+speed*(p.pet===6?1.42:1))
+   if(S.observe&&p.pet===6&&p.x+speed<cap)benefit(p,speed*.26,cap-p.x-speed)
+   p.x=Math.min(stop,p.x+speed*(p.pet===6?1.26:1))
   }
  }
  if(alive(a)&&alive(b)&&a.x+b.x>1){
@@ -540,7 +656,7 @@ function war(dt){
   k.duel=duel
   const beforeHP=S.p[j].hp
   const aim=duel?1-S.p[j].x:1
-  if(!S.rules.short&&k.kind)S.freeze=Math.max(S.freeze||0,k.kind===2?110:55)
+  if(k.kind)S.freeze=Math.max(S.freeze||0,k.kind===2?110:55)
   if(p.pet===1&&k.kind===1)benefit(p,.35,castle(j,.35))
   if(p.pet===15&&((p.strikes=(p.strikes||0)+1)%3===0))benefit(p,.65,castle(j,.65))
   if(p.pet===12&&k.kind===1)benefit(p,.2,castle(j,.2))
@@ -567,7 +683,7 @@ function war(dt){
    if(S.observe&&overflow)S.observe(p.pet,overflow,through/rate,'spill')
    if(S.observe&&dragon)S.observe(p.pet,1,through,'dragon')
    if(S.observe&&p.pet!==3&&damage>base){
-    const resisted=target.pet===3?.92:target.pet===18?.95:1
+    const resisted=target.pet===3?.935:target.pet===18?.95:1
     const gain=(damage-base)*resisted
     benefit(p,damage-base,gain-Math.min(gain,overflow)*(1-(overflow?Math.min(1,through/rate/overflow):0)))
    }
@@ -619,6 +735,7 @@ function finish(raceWinner){
  S.winner=a.hp===b.hp?-1:a.hp>b.hp?0:1
  if(tutorial())S.winner=a.right>=3?0:1
  if(raceWinner!==undefined)S.winner=raceWinner
+ S.losses=S.opponent?.advanced!==undefined&&S.winner===1?S.losses+1:0
  award()
 }
 function tick(dt){
@@ -677,13 +794,18 @@ function tick(dt){
 function command(i,m){
  let p=S.p[i]
 
+ if(m.type==='challenge'&&!i){
+  chooseChallenge(m.kind)
+  if(S.phase==='lobby'&&!p.ready&&S.challenge==='random'&&m.kind==='random'&&Number.isInteger(m.stage)&&m.stage>0&&m.stage<=frontier())S.stage=m.stage
+  return
+ }
  if(m.type==='restore'&&i===0&&S.phase==='lobby'&&!S.p[0].ready){
   const n=readProgress(m.code)
   if(n!==null&&n>cleared){keepProgress(n);selectStage(frontier())}
   return
  }
  if(m.type==='cycle'&&S.phase==='lobby'&&[1,-1].includes(m.step)){
-  const available=roster.filter(id=>unlock[id]<=cleared)
+  const available=ownedBy(i)
   p.pet=available[(available.indexOf(p.pet)+m.step+available.length)%available.length]
   p.ready=false
   return
@@ -693,22 +815,23 @@ function command(i,m){
   if(i===0&&['g','bank','style'].some(k=>Number.isInteger(m[k]))){
    sharedCourse(m.g??p.g,m.bank??(m.g!==undefined?0:p.bank),m.style??p.style)
   }
-  if(Number.isInteger(m.pet)&&m.pet>=0&&unlock[m.pet]<=cleared)p.pet=m.pet
+  if(typeof m.petReceipt==='string'&&/^[a-f0-9]{24}$/.test(m.petReceipt))p.petReceipt=m.petReceipt
+  if(Number.isInteger(m.pet)&&m.pet>=0&&ownedBy(i).includes(m.pet))p.pet=m.pet
   p.ready=false
  }else if(m.type==='rules'&&i===0&&S.phase==='lobby'&&m.rules){
   saveRules(m.rules)
  }else if(m.type==='answer')answer(i,m.id,m.k)
  else if(m.type==='stage'&&S.phase==='lobby'&&i===0&&S.solo)selectStage((S.stage+1)%(frontier()+1))
  else if(m.type==='page'&&S.phase==='over'&&Math.abs(m.delta)===1)turnPage(+m.delta)
- else if(m.type==='continue'&&S.phase==='over'&&S.solo&&i===0){reset(true);S.p[0].ready=true}
+ else if(m.type==='continue'&&S.phase==='over'&&S.solo&&i===0)continueSolo()
  else if(m.type==='again'&&S.phase==='over')reset(true)
- else if(m.type==='pause'&&S.phase==='play')S.manual=!S.manual
+ else if(m.type==='pause'&&S.phase==='play')S.manual=typeof m.paused==='boolean'?m.paused:!S.manual
 
 }
 function saveRules(v){
  if(!times.includes(v.seconds)||!rounds.includes(v.round))return
- settings={rate:rates.includes(v.rate)?v.rate:80,parent:[1,2].includes(v.parent)?v.parent:0,seconds:v.seconds,round:v.round,indicator:!!v.indicator,short:!!v.short,sound:!!v.sound,music:v.music!==false,retry:v.retry!==false}
- if(S.phase==='lobby'&&(S.rules.parent!==settings.parent||S.rules.rate!==settings.rate))S.p.forEach(p=>p.ready=false)
+ settings={castle:castleOptions.includes(v.castle)?v.castle:0,rate:rates.includes(v.rate)?v.rate:80,parent:[1,2].includes(v.parent)?v.parent:0,seconds:v.seconds,round:v.round,indicator:!!v.indicator,sound:!!v.sound,music:v.music!==false,retry:v.retry!==false}
+ if(S.phase==='lobby'&&(S.rules.castle!==settings.castle||S.rules.parent!==settings.parent||S.rules.rate!==settings.rate))S.p.forEach(p=>p.ready=false)
  S.rules={...settings}
  try{localStorage.setItem('summonerRules3',JSON.stringify(settings))}catch{}
 }
@@ -717,7 +840,7 @@ function turnPage(delta){S.page=Math.max(0,Math.min(pages()-1,(S.page||0)+delta)
 function view(i){
  let p=S.p[i],q=p.q,show=p.waiting&&(!S.sync||S.p[1-i].waiting)
  const lib=S.phase==='lobby'?{rev:catalogRev,names:own.map(b=>({name:b.name,grade:b.grade})),...(i?{}:{receipt,library,delivery,openId})}:{}
- return {...lib,cleared,saveFailed,reward:S.reward,page:S.page||0,pages:pages(),rules:S.rules,phase:S.phase,sync:S.sync,time:S.time,winner:S.winner,pairing:!!S.pairing,paused:S.paused,msg:S.msg,solo:S.solo,stage:S.stage,
- p:{g:p.g,bank:p.bank,style:p.style,pet:p.pet,ready:p.ready,advance:p.advance,pending:p.pending,form:p.form,
+ return {...lib,lobbyReceipt:i?undefined:S.lobbyReceipt,challenge:S.challenge,wave:S.wave,roundId:S.roundId,reviewCount:i?0:reviewPool().length,cleared,saveFailed,reward:S.reward,page:S.page||0,pages:pages(),rules:S.rules,phase:S.phase,sync:S.sync,time:S.time,winner:S.winner,pairing:!!S.pairing,paused:S.paused,msg:S.msg,solo:S.solo,stage:S.stage,
+ p:{g:p.g,bank:p.bank,style:p.style,pet:p.pet,petReceipt:S.phase==='lobby'?p.petReceipt:undefined,ready:p.ready,advance:p.advance,pending:p.pending,form:p.form,
  sleep:p.sleep,waiting:p.waiting,hit:p.hit,count:p.count,right:p.right,last:show?p.last:null,q:q&&{id:q.id,retry:q.retry,v:show?q.v:undefined}}}
 }

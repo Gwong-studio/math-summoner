@@ -5,7 +5,7 @@
 @media(max-width:640px){main{padding:6px}header,section{padding:14px}h1{font-size:23px}article{gap:9px}body{font-size:14px}td,th{padding:6px}table{min-width:330px}}
 @media print{body{background:white;font-size:10pt}main{padding:0}section,header{padding:8px;box-shadow:none;margin:6px 0}header,header b{color:black}table,aside,article,tr{break-inside:avoid}button,nav{display:none}td,th{padding:4px}.wrap{overflow:visible}}
 </style><main>
-<header><button onclick="print()">打印</button><b>数学召唤师　/　0.6.1</b><h1>战宠攻城 · 伤害与成长</h1><p>三种战宠使用同一套数值。攻击动作和技能名称不同，随从只参与演出。下文以正式对战为准。</p><nav><a href="#calc">伤害试算</a><a href="#vs">九种对位</a><a href="#wall">城堡</a><a href="#energy">能量</a><a href="#test">模拟结果</a></nav></header>
+<header><button onclick="print()">打印</button><b>数学召唤师　/　0.6.1</b><h1>战宠攻城 · 伤害与成长</h1><p>此页保留早期三种战宠的基础试算与历史模拟。当前版本有 30 只战宠，双人答对时的城堡伤害还随战宠、年级段、难度和计时调整。实际特性见游戏内图鉴。</p><nav><a href="#calc">伤害试算</a><a href="#vs">九种对位</a><a href="#wall">城堡</a><a href="#energy">能量</a><a href="#test">模拟结果</a></nav></header>
 <section id="calc"><h2>01　试算一次出击</h2><p>选择双方等级，看看这次答题能造成多少伤害。假设战宠满血、城堡无盾、此前没有蓄力，攻击命中，未进入狂暴。</p>
 <article>
 <label>我方等级<select id="a"><option>1 级</option><option>2 级</option><option>3 级</option></select></label>
@@ -29,7 +29,7 @@
 <p>* 三级大招打一级的理论值是 22，一级满血只有 20，实际扣 20。一级大招打二级扣 13，剩 12，打三级扣 12，剩 18。由于进化门槛较低，一级往往在满怒前就已进化。</p>
 <p>双方只打普攻，不计回血、城防和技能时，同级击倒分别需要 4、5、6 击。一级打三级需要 10 击，三级打一级需要 3 击。两人同一轮都命中时可以一起倒地。</p>
 </section>
-<section id="wall"><h2>03　城堡攻防</h2><p>每座城堡 48 点耐久。下表按无护盾、狂暴前计算。有战宠时大招先打宠，另有城墙溅射。没有存活战宠时改为直接攻城，两种城伤不叠加。</p>
+<section id="wall"><h2>03　城堡攻防</h2><p>默认每座城堡 48 点耐久。单人每章第 6 关默认 32 点，也可在对局设置固定双方血量。下表按无护盾、狂暴前计算。有战宠时大招先打宠，另有城墙溅射。没有存活战宠时改为直接攻城，两种城伤不叠加。</p>
 <div class="wrap"><table><tr><th>战宠等级</th><th>普攻城</th><th>满蓄力攻城</th><th>大招直击</th><th>大招溅射</th><th>城堡反击</th></tr>
 <tr><td>1 级</td><td>3</td><td>5.4</td><td>8</td><td>3</td><td>4</td></tr>
 <tr><td>2 级</td><td>4</td><td>7.2</td><td>10</td><td>4</td><td>4</td></tr>
@@ -56,7 +56,7 @@
 <li>每次受伤额外加 min（5，实际掉血 × 0.45）怒气。满 100 怒自动出击，溢出部分留给下次大招，通常最多存 6 点，星河灵猫 14 点，金羽凤凰 12 点，未孵化、休整或正在出手时等待。进化演出优先。大招不消耗蓄力。双方同时开大时在场中交锋。</li>
 <li>战宠倒地休整 3 秒，保留形态、能量和剩余蓄力，满血复活。若敌人已越过中线，复活会把它退到距其出发点 47% 的位置，造成 3 点无视防御伤害，再击退 3% 路程。</li>
 <li>全程移动约 2.05 战斗秒，普通与强化攻击前摇约 0.275 / 0.37 秒，打宠间隔至少 1.1 秒，攻城至少 1.5 秒。普攻、强化、大招命中存活战宠时分别击退 2.5%、9%、25% 路程。</li>
-<li>演出期间可以继续答题，题目时间、整局时间和城堡护盾继续计时，战场移动及交锋暂缓。大招演出结束约 0.22 战斗秒后命中。普通孵化与二级进化演出 1.65 秒，三级 1.93 秒，大招 1.72 秒，精简模式均 0.85 秒。非精简模式强化和大招命中分别附加约 55 / 110 毫秒碰撞停顿。</li>
+<li>演出期间可以继续答题，题目时间、整局时间和城堡护盾继续计时，战场移动及交锋暂缓。大招演出结束约 0.22 战斗秒后命中。普通孵化与二级进化演出 1.65 秒，三级 1.93 秒，大招 1.72 秒。强化和大招命中分别附加约 55 / 110 毫秒碰撞停顿。</li>
 <li>单题或整局任一不限时，双方停答且没有新行动后，战场约 3.8 秒后结束当前攻击并待机。双方都限时则持续战斗。暂停冻结比赛。单人第一关只需答对三题，没有攻城伤害和大招。</li></ul></section>
 <section id="test"><h2>06　对战模拟</h2><p>每组 400 局，单题 15 秒，整局 75 秒，轮换蓝橙。双方同题，表内先列较快一方，作答时间上下浮动 20%。一年级基础题用 1 和 3 秒，初一进阶题用 4 和 8 秒。</p><div class="wrap"><table><tr><th>题库</th><th>正确率</th><th>快方能量</th><th>快方胜</th><th>慢方胜</th><th>平</th></tr>
 <tr><td>一年级</td><td>80 / 80</td><td>100%</td><td>225</td><td>174</td><td>1</td></tr><tr><td>初一</td><td>80 / 80</td><td>100%</td><td>229</td><td>167</td><td>4</td></tr><tr><td>一年级</td><td>70 / 90</td><td>100%</td><td>97</td><td>300</td><td>3</td></tr><tr><td>初一</td><td>70 / 90</td><td>100%</td><td>101</td><td>294</td><td>5</td></tr><tr><td>一年级</td><td>90 / 80</td><td>100%</td><td>321</td><td>77</td><td>2</td></tr><tr><td>一年级</td><td>90 / 80</td><td>80%</td><td>167</td><td>233</td><td>0</td></tr><tr><td>初一</td><td>90 / 80</td><td>100%</td><td>280</td><td>115</td><td>5</td></tr><tr><td>初一</td><td>90 / 80</td><td>80%</td><td>141</td><td>255</td><td>4</td></tr></table></div><p>正确率按百分数列出。让分只降低快方的答题能量，不能保证胜率各半。实际表现受反应、网络延迟和题目熟悉程度影响。</p></section></main><script>

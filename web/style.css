@@ -79,16 +79,6 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 
 #field{position:absolute;left:0;top:0;width:100%;height:66.666%;pointer-events:none}
 #optionsPanel{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:20;background:#061838ca;display:flex;align-items:center;justify-content:center}
-.prefs{width:min(610px,90vw);max-height:94vh;overflow:auto;padding:1em 1.55em 1.35em;background:linear-gradient(135deg,#174d89,#091f49 75%);border:3px solid #ffc673;border-radius:1.25em;font-size:clamp(16px,1.4vw,25px);box-shadow:0 .3em #794329,0 .8em 4em #0009}
-.prefs h2{margin:.15em;color:#ffdf91;font-size:1.85em}
-.prefs p{font-size:.87em;color:#c2dcff;margin:0 0 .9em}
-.prefs label{display:flex;justify-content:space-between;align-items:center;padding:.53em 0;border-top:1px solid #ffffff28}
-.prefs select{min-width:42%;font-size:.91em}
-.prefs input{width:1.4em;height:1.4em;accent-color:#ffad33;font-size:1em}
-.prefs footer{display:flex;gap:.7em;margin-top:.8em}
-.prefs footer button{flex:1;padding:.68em .3em}
-.prefs footer button+button{background:linear-gradient(#ffe183,#fc972f);color:#3c1a07;text-shadow:none}
-#help{font-size:.82em;color:#ffe19f;margin:.3em 0 .8em}
 .blind .controls button{font-size:clamp(13px,3.8vw,19px);padding:.75em .48em}
 .blind .controls .send,.blind .controls .bolt{min-width:29%;border-radius:1em}
 .send:disabled,.bolt:disabled{opacity:.8}
@@ -108,12 +98,9 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 .kind1{background:linear-gradient(120deg,#4b0d35,#ec4a20,#630a1c)}.kind2{background:linear-gradient(120deg,#390d52,#5341fa,#ba5903)}
 @keyframes cutin{0%,100%{clip-path:inset(50% 0)}15%,88%{clip-path:inset(0)}}
 @keyframes leap{0%{opacity:0;transform:translateX(-25vw)}22%{opacity:1;transform:translateX(2vw)}88%,100%{transform:translateX(12vw) scale(1.16)}}
-#movie.brief *{animation-duration:.62s;animation-delay:0s}
-#movie.brief .cut{animation-duration:.85s}
 .formula em{color:#fff5ad;font-style:normal}
 .hud small{white-space:nowrap}
 .duo .sprite{max-width:44%;max-height:17vw}
-@media(max-height:550px){.prefs{font-size:15px;padding:.6em 1.1em}.prefs label{padding:.3em 0}}
 
 
 .fort{position:absolute;top:0;bottom:0;left:0;right:0;opacity:0;background-size:cover;transition:opacity .48s;pointer-events:none;mask-image:linear-gradient(to right,black 18%,transparent 30%);-webkit-mask-image:linear-gradient(to right,black 18%,transparent 30%)}
@@ -133,9 +120,10 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 
 
 .phone .tvpad{padding:8px;border-radius:16px;background:#041633cc}
-.phone .tvpad>div{display:flex;align-items:center;gap:6px;margin:4px 0}
+.phone .tvpad>div{display:flex;align-items:center;gap:9px;margin:8px 0}
 .phone .tvpad button,.phone .tvpad b{flex:1;font-size:16px;width:auto;margin:0;padding:8px 0}
-.phone .tvpad button[aria-pressed=true]{background:linear-gradient(#fff7be,#ffc443);color:#342000}
+.phone .tvpad>div>button,.phone .tvpad .route button:not(:disabled),.phone .tvpad .journey header button{background:#163e6b;border:1px solid #5082b3;box-shadow:none}
+.phone .tvpad>div>button[aria-pressed=true],.phone .tvpad .route button[aria-pressed=true]{background:#0e637b;border-color:#68f1e2;color:#fff;box-shadow:inset 0 0 0 1px #68f1e2}
 .phone .tvpad button:disabled{opacity:.45}
 
 #movie:not(:empty){top:13%;bottom:42%;pointer-events:none;background:radial-gradient(ellipse,#042658bd,#05173299);border-block:2px solid #fff5ab77}
@@ -159,7 +147,6 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 .recap button:disabled{opacity:.4}
 .phone .tvpad~section{margin:1vh auto;padding:1.6vh 4%}
 .phone .tvpad~section select{padding:.38em;margin:.12em 0}
-.prefs label{padding:.38em 0}
 
 .recap header{height:9vw}.recap header .sprite{max-height:8.6vw}
 
@@ -220,9 +207,6 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 .seat .line select{max-width:100%;font-size:1em;text-align:center}
 .readOnlyCourse{line-height:1.8;text-align:center}
 .readOnlyCourse small{display:block;color:#547093}
-#optionsPanel .prefs label{padding:.26em 0}
-#optionsPanel .prefs h2{font-size:1.6em}
-#optionsPanel .prefs small{color:#ffdf94}
 
 /* Single-player chapter board */
 .campaign .land{filter:brightness(.74)}
@@ -239,7 +223,7 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 .route button[aria-pressed=true]{color:#381b0a;background:linear-gradient(#fff9ad,#ff9c18);box-shadow:0 0 1vw #ffb22f99}
 .journey small{display:block;color:#ffdb84;margin-top:.45em}
 .seat small{color:#ffe4a1}
-.phone .tvpad .journey{width:100%;margin:8px auto;padding:8px;border:2px solid #ffcc70;border-radius:12px;color:white;background:#092148;font-size:14px}
+.phone .tvpad .journey{width:100%;margin:8px auto;padding:8px;border:1px solid #416a94;box-shadow:none;border-radius:12px;color:white;background:#092148;font-size:14px}
 .phone .journey header{gap:5px}
 .phone .journey header select{font-size:14px;padding:6px 0}
 .phone .tvpad .journey header button{font-size:14px;flex:0 0 43%}
@@ -444,6 +428,267 @@ main,.land,#fx,#modal:not(:empty){top:0;bottom:0;left:0;right:0}
 @keyframes petOpen{0%,48%{filter:brightness(0);transform:scale(.81)}61%{filter:brightness(2);transform:scale(1.09)}82%{filter:brightness(1);transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes nameOpen{from{opacity:0;transform:translateY(.55em)}}
 @keyframes sparkOpen{0%,100%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.3) rotate(60deg)}}
-#partnerReveal.quick *{animation:none}
-#partnerReveal.quick .petLock,#partnerReveal.quick i{display:none}
 @media(prefers-reduced-motion:reduce){#partnerReveal *{animation:none}#partnerReveal .petLock,#partnerReveal i{display:none}}
+
+.challengeBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4vw}
+.journey .challengeBar button{display:flex;align-items:center;justify-content:center;gap:.25em;background:linear-gradient(#194c82,#0a2b54);color:#e3f2ff;border:1px solid #73a2cf88;box-shadow:none;margin:0;padding:.5em .1em;font-size:1.12vw;line-height:1.3;border-radius:.68em}
+.challengeBar .menuIcon{width:1.35em;height:1.35em;color:#ffdc78}
+.challengeBar .choice-endless .menuIcon{color:#94edff}
+.challengeBar .choice-random .menuIcon{color:#dcb2ff}
+.challengeBar .choice-review .menuIcon{color:#87f7cf}
+.journey .challengeBar button[aria-pressed=true]{background:linear-gradient(#fff4ad,#ffb84b);color:#47280b;text-shadow:none}
+.challengeBar button[aria-pressed=true] .menuIcon{color:inherit}
+.journey .challengeBar button:disabled{opacity:.52}
+.journey .challengeTip{font-size:1vw;margin:.4em auto .6em;color:#c3e1ff}
+.phone .tvpad .challengeBar{gap:4px}
+.phone .tvpad .challengeBar button{font-size:clamp(12px,3.45vw,16px);flex-direction:column;padding:7px 0;gap:5px;letter-spacing:0}
+.phone .tvpad .challengeBar .menuIcon{height:21px;width:21px}
+.phone .tvpad .challengeTip,.phone .courseHint{display:block;font-size:13px;line-height:1.4;color:#b7d8fa;margin:6px 0}
+@media(max-width:360px){
+ .phone .tvpad .challengeBar button{font-size:11px}
+}
+
+.stepPet,.chosenPet,.challengeBar button{touch-action:manipulation}
+.phone .stepPet:active{transform:scale(.89);filter:brightness(1.5)}
+.phone .tvpad .journey header button{white-space:nowrap;font-size:13px}
+
+.phone main .courseSheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;padding:10px 12px 12px;border-width:2px;border-radius:16px;box-shadow:0 3px #a35c1b}
+.phone .courseSheet .courseHint,.phone .courseSheet .readOnlyCourse,.phone .courseSheet [for=bank],.phone .courseSheet #bank{grid-column:1/-1}
+.phone .courseSheet .courseHint{color:#32527a;margin:0 0 4px}
+.phone .courseSheet label{margin:2px 4px;font-size:14px}
+.phone .courseSheet [for=g],.phone .courseSheet [for=style]{grid-row:1}
+.phone .courseSheet #g,.phone .courseSheet #style{grid-row:2}
+.phone .courseSheet [for=style],.phone .courseSheet #style{grid-column:2}
+.phone .courseSheet .courseHint{grid-row:5}
+.phone main .courseSheet select{min-width:0;margin:0;font-size:15px;padding:6px}
+.phone main.padLobby{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:0}
+.phone .lobbyScroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 2px;overscroll-behavior:contain}
+.phone .lobbyActions{display:flex;align-items:center;flex:none;gap:12px;padding:12px 2px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #49749f}
+.phone .lobbyActions button{min-height:48px;margin:0;width:auto;white-space:nowrap}
+.phone .lobbyActions .go{flex:1;min-height:56px;padding:8px!important;display:flex;align-items:center;justify-content:center;gap:9px}
+.phone .lobbyActions .cancelReady{background:#12524f;color:#c0fff5;border-color:#58dac4;font-size:17px}
+.phone .lobbyActions .pairAction,.phone .blind .controls button,.phone .padActions button{background:#133863;border:1px solid #638dbc;box-shadow:none;font-size:16px;padding:8px;min-height:48px;border-radius:13px;margin:0;white-space:nowrap;text-shadow:none}
+.phone .lobbyActions .pairAction{font-size:14px}
+.phone .lobbyActions .primaryPlay,.phone .padActions .primaryPlay{background:linear-gradient(#fff2a6,#ffbd34 85%);color:#472500;border:2px solid #ffeb9c;box-shadow:0 4px #b15a13,0 5px 14px #fca00035;font-size:21px;font-weight:900;letter-spacing:1px;text-shadow:none;border-radius:15px}
+.phone .blind .controls{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:clamp(10px,3.2vw,16px);padding:14px 0 6px;border-top:1px solid #527baa}
+.phone .blind .controls button{width:100%;min-width:0;padding:6px 2px;font-size:clamp(14px,4vw,17px)}
+.phone .blind .controls button:first-child{background:#175394;border-color:#75c5ff}
+.phone .blind .controls button:last-child{color:#ffe4b6;border-color:#b7986e;background:#273454}
+.phone .padActions{display:grid;gap:14px 12px;grid-template-columns:1fr 1fr;margin:20px auto 0}
+.phone .padActions button{width:100%}
+.phone .padActions button:only-child,.phone .padActions .primaryPlay{grid-column:1/-1}
+.phone .pausePanel{margin:clamp(8px,9vh,88px) auto 0;padding:20px 15px 18px;max-width:420px;border-radius:24px;background:linear-gradient(160deg,#174577,#0a2247);border:1px solid #6798c9;box-shadow:0 12px 28px #00112b55}
+.phone .pausePanel .phead{font-size:18px;line-height:1.55}
+.phone .pausePanel .sprite{width:26%}
+.phone .pausePanel h2{font-size:26px;color:#ffdf88;border-top:1px solid #54799e;margin:14px 0 0;padding-top:17px}
+.phone .pausePanel .primaryPlay{min-height:54px;margin-bottom:4px}
+.phone .pausePanel .primaryPlay:before,.phone .lobbyActions .primaryPlay:before{content:'';display:inline-block;border:8px solid transparent;border-left:12px solid currentColor;border-right:none}
+.phone .pausePanel .primaryPlay:before{margin-right:10px}
+@media(max-height:460px){
+ .phone .pausePanel{margin:0 auto;padding:8px 12px}
+ .phone .pausePanel .sprite{width:56px}
+ .phone .pausePanel h2,.phone .pausePanel .padActions{margin-top:8px;padding-top:4px}
+ .phone .blind .controls{padding:4px 0 0}
+ .phone .blind .controls button{min-height:40px}
+}
+.phone .tvpad .route button{min-width:0;white-space:nowrap;font-size:clamp(12px,4vw,15px)}
+.phone .tvpad .journey header button{flex-basis:38%}
+.phone .tvpad .journey strong{display:block;line-height:1.45;text-wrap:balance}
+
+/* Handset course controls */
+.phone main .courseSheet{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px;border:1px solid #4178ac;background:#0a2449;box-shadow:0 4px 0 #040e28}
+.phone main .courseField{display:flex;position:relative;min-width:0;flex-direction:column;align-items:flex-start;background:#123963;border:1px solid #3c628e;box-shadow:none;border-radius:11px;color:white;padding:8px 24px 8px 12px;margin:0;text-align:left;text-shadow:none;width:100%;gap:3px}
+.phone .courseField b{font-size:16px;overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.phone .courseField small{font-size:12px;color:#b0d4ef;font-weight:500}
+.phone .courseField:after{content:'';width:7px;height:7px;transform:rotate(45deg);border-right:2px solid #7acaff;border-bottom:2px solid #7acaff;position:absolute;right:13px;top:40%}
+.phone .courseSheet .courseHint,.phone .courseSheet .readOnlyCourse small{color:#aacae7;grid-row:auto}
+.phone .courseSheet .readOnlyCourse{color:white}
+.phone .tvpad .journey header .chapterSelect{flex:1;min-width:0;white-space:normal;background:#19416f;border:1px solid #5283b2;font-size:14px;box-shadow:none}
+.phone .tvpad .journey header button{flex:0 0 36%}
+.phone main button,.phone summary,#choiceSheet .pickOptions button{touch-action:manipulation}
+.phone main .courseField:active,.phone .tvpad button:active{filter:brightness(1.3)}
+@media(max-height:810px){
+ .phone .lobbyScroll{padding-top:5px}
+ .phone .padPet{padding:5px;margin-bottom:4px}
+ .phone .tvpad{padding:4px 6px}
+ .phone .tvpad .journey{margin:5px auto;padding:5px}
+ .phone .tvpad .challengeBar button{padding:5px 0;gap:3px}
+ .phone .tvpad .challengeTip{margin:4px 0}
+ .phone .journey .route{margin:5px 0}
+ .phone main .courseSheet{gap:5px;padding:5px}
+ .phone main .courseField{padding-top:5px;padding-bottom:5px}
+}
+#choiceSheet{position:fixed;inset:0;z-index:8050;background:#000d24bf;display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain;font-size:16px}
+.choiceBox{width:min(100%,520px);padding:8px 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#153f71,#081e3e 78%);border-radius:25px 25px 0 0;border:1px solid #6398c8;box-shadow:0 -20px 60px #02112799;text-align:left;max-height:88vh;display:flex;flex-direction:column;animation:sheetUp .17s ease-out}
+.choiceBox .grab{width:38px;height:4px;border-radius:3px;background:#90bde095;margin:0 auto 16px;flex:none}
+.choiceBox header{display:flex;align-items:center;justify-content:space-between;font-size:22px;color:#fff1c2}
+.choiceBox p{font-size:14px;color:#b9d5ee;margin:6px 0 16px;line-height:1.5}
+#choiceSheet .choiceBox header button{font-size:22px;padding:0;width:34px;height:34px;background:#0c254a;border:0;box-shadow:none;margin:0;border-radius:50%}
+.pickOptions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;overflow-y:auto;overscroll-behavior:contain;padding:3px}
+.choicesFor-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+#choiceSheet .pickOptions button{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0;min-height:54px;padding:12px 15px;font-size:16px;line-height:1.4;text-align:left;background:#194271;border:1px solid #3d6794;border-radius:14px;text-shadow:none;box-shadow:none;color:#eff8ff;overflow-wrap:anywhere}
+#choiceSheet .pickOptions button small{display:block;font-size:13px;font-weight:500;color:#bbd8f2;margin-top:2px}
+#choiceSheet .pickOptions button[aria-pressed=true]{background:linear-gradient(110deg,#1f566a,#133f60);border-color:#ffd267;color:#ffe494;box-shadow:inset 0 0 0 1px #ffd267}
+#choiceSheet .pickOptions button[aria-pressed=true]:after{content:'✓';color:#233353;background:#ffe499;width:23px;height:23px;text-align:center;line-height:23px;border-radius:50%;flex:none}
+#choiceSheet .pickOptions button:disabled{opacity:.52}
+body:has(#choiceSheet){overflow:hidden}
+@keyframes sheetUp{from{opacity:.2;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.choiceBox{animation:none}}
+
+/* Match settings share the course picker, including keyboard and TV focus. */
+#optionsPanel{z-index:8020;overscroll-behavior:contain}
+body:has(#optionsPanel){overflow:hidden}
+#optionsPanel .prefs{display:flex;flex-direction:column;width:min(94vw,540px);max-height:94vh;max-height:94dvh;overflow:hidden;border-radius:22px;border:1px solid #699bc8;background:linear-gradient(150deg,#184579,#091f42 76%);box-shadow:0 16px 60px #0008;text-align:left;font:600 16px/1.4 "Microsoft YaHei",sans-serif;color:#f5faff}
+.prefs header,.prefs footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:#0a254ab0}
+.prefs header{border-bottom:1px solid #88bdea40}
+.prefs h2{font-size:22px;color:#fff1c2;margin:0}
+#optionsPanel .prefs header button{border-radius:50%;background:#061b38;border:0;width:34px;height:34px;font-size:22px;padding:0;margin:0;box-shadow:none}
+.ruleScroll{padding:0 18px 12px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.ruleScroll h3{margin:16px 0 7px;font-size:14px;color:#ffda81}
+#optionsPanel .ruleField,.prefs label{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;width:100%;font:inherit}
+#optionsPanel .ruleField{padding:10px 13px;background:#173f6a;border:1px solid #456d96;box-shadow:none;border-radius:12px;margin:6px 0;text-shadow:none;color:#f2f8ff}
+.ruleField b{color:#a7eaff;display:flex;align-items:center;gap:11px;font-size:15px}
+.ruleField b:after{content:'';width:7px;height:7px;transform:rotate(45deg);border:solid #87ceff;border-width:2px 2px 0 0}
+#help{font-size:13px;color:#c5dbef;margin:9px 0 0;font-weight:400}
+.prefs label{border-bottom:1px solid #c8e5ff22;cursor:pointer}
+.prefs label:has(:disabled){opacity:.5}
+#optionsPanel input{appearance:none;flex:none;background:#081e38;border:1px solid #6483a4;border-radius:20px;width:46px;height:26px;margin:0;padding:3px;cursor:pointer}
+#optionsPanel input:before{content:'';display:block;border-radius:50%;width:18px;height:18px;background:#d9ecff}
+#optionsPanel input:checked{background:#1d977d;border-color:#6eeec8}
+#optionsPanel input:checked:before{transform:translateX(20px);background:white}
+.prefs footer{border-top:1px solid #88bdea40}
+#optionsPanel footer button{margin:0;padding:11px 0;font-size:16px;flex:1;border-radius:12px;box-shadow:none;background:#193f67;border:1px solid #5985ae}
+#optionsPanel footer button+button{background:linear-gradient(#ffe69c,#ffb335);color:#422609;border-color:#fff0b0;text-shadow:none;flex:1.6}
+#optionsPanel :focus-visible,#choiceSheet button:focus-visible{outline:3px solid #fff3a1;outline-offset:1px}
+.choicesFor-qs,.choicesFor-rs,.choicesFor-castleHP,.choicesFor-rate{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choicesFor-castleHP button:first-child{grid-column:1/-1}
+body:not(.phone) #choiceSheet{align-items:center}
+body:not(.phone) .choiceBox{border-radius:23px;padding:22px}
+body:not(.phone) .choiceBox .grab{display:none}
+@media(min-width:1300px) and (min-height:850px){
+ body:not(.phone) #optionsPanel .prefs,body:not(.phone) .choiceBox{width:680px;font-size:21px}
+ body:not(.phone) #choiceSheet .pickOptions button,body:not(.phone) .ruleField b,body:not(.phone) #optionsPanel footer button{font-size:21px}
+ body:not(.phone) .choiceBox p,body:not(.phone) #help,body:not(.phone) .ruleScroll h3{font-size:18px}
+ body:not(.phone) .prefs h2,body:not(.phone) .choiceBox header{font-size:28px}
+}
+@media(max-width:360px),(max-height:480px){
+ .ruleScroll{padding:0 12px 10px}
+ .prefs header,.prefs footer{padding:9px 12px}
+ #optionsPanel .ruleField{font-size:15px}
+ #choiceSheet .pickOptions button{padding:10px;font-size:15px}
+}
+
+/* Main screen and controller share menu colors. The four answer keys keep
+   their own colors so they still correspond to the board. */
+:root{
+ --panel:linear-gradient(155deg,#153d68,#091f41 85%);
+ --edge:#557da7;
+ --action:linear-gradient(#204e7f,#153862);
+ --active:linear-gradient(#126780,#0a5066);
+ --mint:#6debd9;
+ --gold:linear-gradient(#fff2aa,#ffc443 82%);
+ --ink:#442609;
+ --overlay:#020e25ce;
+}
+:is(#roster,#library,#optionsPanel,#choiceSheet,#gamePrompt),#modal:not(:empty){background:var(--overlay)}
+#roster .collection,#library section,#library .builder,#optionsPanel .prefs,#choiceSheet .choiceBox,
+#gamePrompt form,.phone .pausePanel,.phone .padNotice,.pairScreen,.recap,.result{
+ background:var(--panel);color:#f5f9ff;border:1px solid var(--edge);box-shadow:0 14px 38px #00112a66
+}
+:is(.pairScreen,.result,.recap,.padNotice,#gamePrompt) h1,:is(.pairScreen,.result,.padNotice,#gamePrompt) h2,
+#roster .collection header b,#library h2,.prefs h2,.choiceBox header,.phone .pausePanel h2{color:#ffe5a2}
+#gamePrompt{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;font-size:clamp(16px,1.25vw,22px)}
+#gamePrompt form{border-radius:20px;padding:1.25em;width:min(100%,26em);max-height:90vh;overflow:auto;text-align:left}
+#gamePrompt h2{font-size:1.28em;margin:0}
+#gamePrompt p{color:#d2e7ff;line-height:1.6;font-weight:500;overflow-wrap:anywhere}
+#gamePrompt input{display:block;width:100%;margin-bottom:1em;background:#071e3b;color:white;border:1px solid var(--edge);padding:.75em;font:inherit;border-radius:12px}
+.dialogActions,.recap footer{display:flex;align-items:center;justify-content:center;gap:.7em;flex-wrap:wrap}
+#gamePrompt .dialogActions button{flex:1;min-height:46px}
+#library .builder button+button{margin-left:.8em}
+#library .builder{overflow:auto}
+.phone .padNotice{margin-bottom:18px}
+.phone .padNotice button{margin:4px}
+.phone .padNotice small{color:#c5e4fa}
+.phone .padNotice+.pairAction{min-height:48px;min-width:65%}
+.phone .lobbyActions .primaryPlay{gap:12px}
+.phone .tvpad .challengeBar{gap:6px}
+.phone .tvpad .challengeBar button{border-radius:10px}
+.phone main .courseSheet{box-shadow:none}
+.phone .tvpad .journey,.phone main .courseSheet{border-color:#385c80}
+#optionsPanel .prefs{padding:0;margin:0}
+.phone #library aside{display:grid;grid-template-columns:1fr 1.45fr;gap:8px;padding:0;background:none}
+.phone #library aside button{min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone #library footer{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:4px 0 6px}
+.phone #library footer>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone #library footer button{min-height:40px}
+.phone #library footer>div{min-width:0;width:100%}
+.phone #library footer #pairUse{width:100%;min-height:46px;font-size:17px}
+.phone #library #removeBook{grid-column:1/-1}
+.phone #library section{margin:0}
+.phone #library .builder{z-index:1}
+.phone #library .filters input{min-height:38px}
+.phone #library .paging{gap:8px}
+.phone #library .paging button{min-width:64px}
+.phone #library .filters button,.phone #library aside button,.phone #library .paging button{min-height:40px}
+.phone #library .paging{flex-wrap:wrap}
+@media(max-width:360px){
+ .phone #library header{display:grid;grid-template-columns:1fr auto;text-align:left}
+ .phone #library header button{grid-column:2;grid-row:1/3}
+ .phone #library header span{grid-column:1;grid-row:2}
+}
+
+.phone .padPet>div:first-child{gap:6px}
+.phone .padPet>div:first-child button{min-height:36px}
+.phone .padPet>div:first-child button:last-child{white-space:nowrap;flex-shrink:0}
+#dock .picker .courseChoice{flex:1;min-width:0;max-width:100%;font-size:1.12vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;padding:.35em .2em}
+#dock .picker>.courseChoice{width:100%;flex:auto}
+#center .journey .chapterSelect{flex:1;min-width:0}
+#dock .seat .line{gap:.5em}
+#dock .seat .line button{flex:1;white-space:nowrap}
+#library #bookGrade{width:100%;text-align:left}
+#library #bookStyle,#library #findBook{flex:none}
+.choicesFor-bookGrade{grid-template-columns:repeat(2,minmax(0,1fr))}
+#library button,#roster .collection header button,#roster .backup button,
+#optionsPanel footer button,#optionsPanel .ruleField,#choiceSheet .pickOptions button,
+.phone .lobbyActions .pairAction,.phone .padActions button,.phone .blind .controls button,
+.phone .padPet>div:first-child button,.phone .tvpad>div>button,.phone .tvpad .journey button,
+.phone main .courseField,.phone .padNotice button,.dialogActions button,.recap button,
+#dock .seat .line button,#dock .picker :is(.courseChoice,.wifi button),#center .journey button,
+#top .lobbyTools button,#top .guideLink,.matchTools button{
+ color:#f2f8ff;background:var(--action);border:1px solid var(--edge);box-shadow:none;text-shadow:none;border-radius:.7em
+}
+.phone .tvpad .route button:not(:disabled),#center .route button:not(:disabled){color:#c2fff5}
+#choiceSheet .pickOptions button[aria-pressed=true],#library button[aria-pressed=true],
+#roster .cards button[aria-pressed=true],
+.phone .tvpad button[aria-pressed=true],.phone .tvpad .journey button[aria-pressed=true],
+#center .journey button[aria-pressed=true],#dock .choices button[aria-pressed=true],
+.phone .lobbyActions .cancelReady{
+ color:white;background:var(--active);border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint);text-shadow:none
+}
+#choiceSheet .pickOptions button[aria-pressed=true]:after{background:var(--mint);color:#072f39}
+#choiceSheet .pickOptions button[aria-pressed=true] small{color:#dbfffb}
+#optionsPanel .prefs header button,#choiceSheet .choiceBox header button{
+ width:38px;height:38px;border-radius:50%;background:#092343;color:#e4f1ff;border:1px solid #47688d
+}
+#roster .inspect button:not(:disabled),#library #pairUse:not(:disabled),#library #storeBook,
+#optionsPanel footer button+button,#gamePrompt .primaryPlay,.dialogActions .primaryPlay,
+.phone .padActions .primaryPlay,.recap .primaryPlay,.phone .lobbyActions .primaryPlay,
+.phone .padNotice+.pairAction,.gift button{
+ background:var(--gold);color:var(--ink);border:2px solid #ffedab;border-radius:.72em;
+ box-shadow:0 3px #b35d15,0 5px 12px #00102b55;text-shadow:none;font-weight:900
+}
+#library #removeBook,#gamePrompt .dangerAction{
+ background:#58273c;color:#ffe0e4;border:1px solid #c57a8b
+}
+#center .journey button:disabled,.phone .tvpad .journey button:disabled,#roster button:disabled,#library button:disabled{
+ background:#0a203d;color:#9ab0c9;border-color:#3c5672;opacity:.65;box-shadow:none
+}
+#library button:focus-visible,#roster button:focus-visible,#dock button:focus-visible,#center button:focus-visible,#gamePrompt :focus-visible{outline:3px solid #fff1ad;outline-offset:1px}
+@media(hover:hover){
+ :is(#dock,#center,#top,#roster,#library,#optionsPanel,#choiceSheet,.dialogActions,.recap) button:not(:disabled):hover{filter:brightness(1.15)}
+}
+@media(max-width:360px){
+ .phone .padPet>div:first-child button{padding:5px 6px;font-size:13px}
+ .phone .tvpad .challengeBar{gap:4px}
+ .phone #library .filters{gap:6px}
+}
