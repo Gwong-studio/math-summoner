@@ -15,9 +15,9 @@
 | 设备 | 双语版下载 | 运行要求 |
 | --- | --- | --- |
 | Windows 电脑 | [下载最新电脑版 ZIP](https://github.com/Gwong-studio/math-summoner/archive/refs/heads/main.zip) | 64 位 Windows，解压后运行 |
-| Android 电视或电视盒子 | [下载电视版 1.0.4 APK](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.4-bilingual/Math-TV-1.0.4-bilingual.apk) | Android 6.0 及以上，支持安装 APK，需较新的 Android System WebView |
+| Android 电视或电视盒子 | [下载电视版 1.0.5 APK](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.5-bilingual/Math-TV-1.0.5-bilingual.apk) | Android 6.0 及以上，支持安装 APK，需较新的 Android System WebView |
 
-电脑版下载包含最新源码和运行环境。[电视 APK 的 SHA-256 校验文件](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.4-bilingual/Math-TV-1.0.4-bilingual.apk.sha256)。也可下载[旧版 Windows 1.0.3](https://github.com/Gwong-studio/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip)。
+电脑版下载包含最新源码和运行环境。[电视 APK 的 SHA-256 校验文件](https://github.com/Gwong-studio/math-summoner/releases/download/v1.0.5-bilingual/Math-TV-1.0.5-bilingual.apk.sha256)。也可下载[旧版 Windows 1.0.3](https://github.com/Gwong-studio/math-summoner/archive/refs/tags/v1.0.3-bilingual.zip)。
 
 ![双人对战画面。月弓灵兔与火山炮熊在桥上交锋，两位玩家分别在屏幕下方答题](docs/高清战斗.png)
 
@@ -25,7 +25,7 @@
 
 - 单人训练可重练蓝方最近 30 道未订正题。通关后开放每日挑战、无尽模式和随机战宠。挑战不改变通关进度。
 - 每题和每局都不限时时，闯关难度逐关提升。同一关连败三次后重试，电脑会放慢答题速度。双人对战也按年级、难度与计时调整了战宠平衡。
-- 每只战宠都有专属蛋。修复了连续对战后画面变淡、待机姿势来回切换的问题。手机准备按钮固定在底部，城堡血量可在对局设置中调整。
+- 每只战宠都有专属蛋。图鉴已清除战宠周围的浅色方框，保留白色毛发和高光。修复了连续对战后画面变淡、待机姿势来回切换的问题。手机准备按钮固定在底部，城堡血量可在对局设置中调整。
 
 ## Windows 电脑版安装与启动
 
@@ -38,11 +38,11 @@
 
 ## Android 电视版安装与启动
 
-从 1.0.3 双语版升级前，请先拍下进度码，并单独导出自建题库。保留原应用，直接覆盖安装。如提示降级或签名不符，请停止安装。
+从旧版升级前，请先拍下进度码，并单独导出自建题库。保留原应用，直接覆盖安装。如提示降级或签名不符，请停止安装。
 
 ### 方法一：使用 U 盘安装（推荐）
 
-1. 在电脑上下载 **Math-TV-1.0.4-bilingual.apk**，将文件原样复制到 U 盘，无需解压。
+1. 在电脑上下载 **Math-TV-1.0.5-bilingual.apk**，将文件原样复制到 U 盘，无需解压。
 2. 将 U 盘插入电视或电视盒子，打开设备自带的文件管理器，进入 U 盘并选择 APK 文件。
 3. 按屏幕提示安装。如果系统询问安装权限，确认文件来自上方下载链接后，仅为当前文件管理器临时授权，安装完成后关闭该权限。
 4. 在应用列表打开 **数学召唤师·闯关**。大厅出现二维码后，用手机扫码加入。以后直接从应用列表启动，无需插入 U 盘。
@@ -63,7 +63,7 @@ ADB 是 Android 的调试工具。**电视能安装 APK，并不代表它支持�
 **准备工具**
 
 1. 将电脑和电视连接到同一个可信的家庭 Wi-Fi。下载并解压 [Google 官方 SDK Platform-Tools（Windows）](https://developer.android.com/tools/releases/platform-tools)。
-2. 将下载好的 `Math-TV-1.0.4-bilingual.apk` 放到与 `adb.exe` 相同的文件夹。在该文件夹的地址栏输入 `powershell` 并回车。
+2. 将下载好的 `Math-TV-1.0.5-bilingual.apk` 放到与 `adb.exe` 相同的文件夹。在该文件夹的地址栏输入 `powershell` 并回车。
 3. 根据电视上的选项选择 A 或 B。下面的地址和端口均为示例，请换成自己电视上显示的值。
 
 **A．使用配对码**
@@ -97,7 +97,7 @@ ADB 是 Android 的调试工具。**电视能安装 APK，并不代表它支持�
 确认列表中只有目标电视，且状态为 `device`。若显示 `unauthorized`，先在电视上确认授权。若有多台设备，先断开其他设备。
 
 ```powershell
-.\adb.exe install -r .\Math-TV-1.0.4-bilingual.apk
+.\adb.exe install -r .\Math-TV-1.0.5-bilingual.apk
 ```
 
 看到 `Success` 后，在电视应用列表打开「数学召唤师·闯关」。安装结束后执行下方命令断开连接，并在电视上关闭调试开关。
